@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" id="tc">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -192,7 +192,7 @@
 <meta name="twitter:description" content="JAMUN is a fusion dessert brand reimagining the traditional gulab jamun for a whole new audience — coming soon to Manchester.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://jamun.uk/og-image.png">
-<script>(function(){var d=document.documentElement;d.classList.add('pre');var done=0;function go(){if(done)return;done=1;requestAnimationFrame(function(){d.classList.add('go');d.classList.remove('pre');setTimeout(function(){d.classList.add('done')},2000)})}
+<script>(function(){var d=document.documentElement;d.classList.add('pre');try{if(sessionStorage.getItem('jamunAwn'))d.classList.add('seen');else sessionStorage.setItem('jamunAwn','1')}catch(e){}var done=0;function go(){if(done)return;done=1;requestAnimationFrame(function(){d.classList.add('go');d.classList.remove('pre');setTimeout(function(){d.classList.add('done')},2000)})}
 function fonts(){var f=document.fonts;if(!f||!f.load)return Promise.resolve();return Promise.all([f.load('500 1em Poppins'),f.load('800 1em Poppins'),f.load('600 1em Poppins')]).then(function(){return f.ready})}
 document.addEventListener('DOMContentLoaded',function(){Promise.race([fonts(),new Promise(function(r){setTimeout(r,1200)})]).then(go,go)});setTimeout(go,2500)})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -248,7 +248,8 @@ footer .allergy{font-size:.82rem;color:rgba(30,30,30,.7)}footer .allergy strong{
 .find .btn.g{background:transparent;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
 .find .btn.g.em{background:var(--red);color:#fff;box-shadow:none}
 body{padding-top:env(safe-area-inset-top,0px)}
-.md{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + var(--bt,0px));background:rgba(0,0,0,.72);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+.md{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + var(--bt,0px));background:transparent;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+.md::before{content:"";position:absolute;left:0;right:0;top:-200px;bottom:-200px;background:rgba(0,0,0,.72);z-index:-1;pointer-events:none}
 .md.on{opacity:1;visibility:visible;transition:opacity .4s ease,visibility .4s}
 .mdc{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 40px - 2*var(--bt,0px));max-height:calc(100svh - 40px - 2*var(--bt,0px));overflow:auto;background:var(--cream);color:#1E1E1E;text-align:left;isolation:isolate;border-radius:28px;padding:32px 22px 32px;transform:translateY(24px);transition:transform .3s ease}
 .md.on .mdc{transform:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -355,6 +356,8 @@ html.pre #awn,html.go:not(.done) #awn{display:block}
 #awn .aw{position:absolute;inset:0;background:linear-gradient(90deg,var(--red) 50%,#fff 50%) 0 0/calc(var(--w)*2) 100%;filter:drop-shadow(0 8px 12px rgba(0,0,0,.18));transform:translateY(0)}
 #awn .aw::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(var(--w)/2);background:radial-gradient(circle at calc(var(--w)/2) 0,var(--red) calc(var(--w)/2 - .5px),transparent calc(var(--w)/2)) 0 0/calc(var(--w)*2) 100% repeat-x,radial-gradient(circle at calc(var(--w)/2) 0,#fff calc(var(--w)/2 - .5px),transparent calc(var(--w)/2)) var(--w) 0/calc(var(--w)*2) 100% repeat-x}
 html.go #awn .aw{transform:translateY(calc(-100% - var(--w)));transition:transform 1s cubic-bezier(.65,0,.25,1) .05s}
+html.seen #awn{display:none!important}
+html.seen.go .rv{transition:opacity .6s ease var(--d,0s),transform .75s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
 @media(prefers-reduced-motion:reduce){#awn{display:none!important}}
 @media(prefers-reduced-motion:reduce){html.pre .rv{transform:none}html.go .rv{transition:opacity .3s ease}}
 @media(min-width:600px) and (max-width:899px){
@@ -465,8 +468,9 @@ button.mdh{border:0;background:none;padding:0}
 var $=function(i){return document.getElementById(i)},md=$('md'),mdc=md.querySelector('.mdc');
 var FOC='a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])';
 function layer(el,on){el.inert=!on;el.setAttribute('aria-hidden',on?'false':'true')}
-function openMd(){md.style.top='0px';md.style.setProperty('--bt','0px');layer(md,true);md.classList.add('on');mdc.focus({preventScroll:true})}
-function closeMd(){if(!md.classList.contains('on'))return;md.classList.remove('on');layer(md,false);$('whatBtn2').focus()}
+function tc(on){var m=$('tc');if(m)m.setAttribute('content',on?'#474747':'#ffffff')}
+function openMd(){tc(true);md.style.top='0px';md.style.setProperty('--bt','0px');layer(md,true);md.classList.add('on');mdc.focus({preventScroll:true})}
+function closeMd(){if(!md.classList.contains('on'))return;tc(false);md.classList.remove('on');layer(md,false);$('whatBtn2').focus()}
 $('whatBtn2').onclick=openMd;
 md.onclick=function(e){if(e.target===md)closeMd()};
 // swipe-down (or tap) on the handle closes the sheet
