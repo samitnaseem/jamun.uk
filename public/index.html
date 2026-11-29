@@ -228,6 +228,8 @@ header.top{display:grid;grid-template-columns:1fr;align-items:center;height:calc
 .pills{display:flex;justify-content:center;gap:8px;padding:22px 0 0}
 .pill{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;border-radius:999px;height:40px;flex:1 1 0;max-width:136px;min-width:0;padding:0 8px;font-weight:700;letter-spacing:.1em;line-height:1.05;text-transform:uppercase;font-size:.8rem}
 .pill.o span{text-align:left}
+.pill:first-child>*{position:relative;left:-1px}
+.pills.al .pill:nth-child(n+2){justify-content:flex-start}.pills.al .pill:nth-child(2)>svg{margin-left:calc(var(--pl) - 9px)}.pills.al .pill.o>span{margin-left:calc(var(--pl) - 6.2px)}
 .pill.o{background:transparent;border:2px solid var(--green);color:var(--green);font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pill small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.14em}
 .pill svg.pin{fill:#fff;stroke:none}
@@ -513,6 +515,14 @@ $('share').onclick=function(){
 };
 })();
 (function(){var g=document.getElementById("sayg"),t=document.getElementById("sayt");if(!g||!t)return;function fit(){try{g.setAttribute("width",Math.ceil(t.getComputedTextLength())+22)}catch(e){}}fit();window.addEventListener("load",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
+</script>
+<script>
+(function(){var ps=document.querySelector('.pills');if(!ps)return;var p1=ps.querySelector('.pill'),ic=p1&&p1.querySelector('svg');if(!ic)return;
+function gap(){return ic.getBoundingClientRect().left-p1.getBoundingClientRect().left}
+function fit(){ps.classList.remove('al');var g=gap();ps.style.setProperty('--pl',g+'px');ps.classList.add('al');for(var i=0;i<8;i++){g=gap();ps.style.setProperty('--pl',g+'px')}}
+fit();window.addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+var w=window.innerWidth,t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(window.innerWidth!==w){w=window.innerWidth;fit()}},150)});
+})();
 </script>
 <script>
 (function(){var hero=document.querySelector('.hero'),h=document.querySelector('#singles h2');if(!hero||!h)return;
