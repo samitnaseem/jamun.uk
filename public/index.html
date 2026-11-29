@@ -192,7 +192,7 @@
 <meta name="twitter:description" content="JAMUN is a fusion dessert brand reimagining the traditional gulab jamun for a whole new audience — coming soon to Manchester.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://jamun.uk/og-image.png">
-<script>(function(){var d=document.documentElement;d.classList.add('pre');try{if(sessionStorage.getItem('jamunAwn'))d.classList.add('seen');else sessionStorage.setItem('jamunAwn','1')}catch(e){}var done=0;function go(){if(done)return;done=1;requestAnimationFrame(function(){d.classList.add('go');d.classList.remove('pre');setTimeout(function(){d.classList.add('done')},2000)})}
+<script>(function(){var d=document.documentElement;d.classList.add('pre');try{if(sessionStorage.getItem('jamunAwn'))d.classList.add('seen');else sessionStorage.setItem('jamunAwn','1')}catch(e){}var done=0;function go(){if(done)return;done=1;requestAnimationFrame(function(){d.classList.add('go');d.classList.remove('pre');setTimeout(function(){d.classList.add('done')},1150)})}
 function fonts(){var f=document.fonts;if(!f||!f.load)return Promise.resolve();return Promise.all([f.load('500 1em Poppins'),f.load('800 1em Poppins'),f.load('600 1em Poppins')]).then(function(){return f.ready})}
 document.addEventListener('DOMContentLoaded',function(){Promise.race([fonts(),new Promise(function(r){setTimeout(r,1200)})]).then(go,go)});setTimeout(go,2500)})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -360,7 +360,7 @@ br.m{display:none}
 .hero .lead{margin-top:16px;max-width:34ch;font-size:1.05rem;color:var(--mute)}
 html.pre .rv{opacity:0;transform:translateY(16px)}
 html.go .rv{opacity:1;transform:none;transition:opacity .6s ease calc(var(--d,0s) + .35s),transform .75s cubic-bezier(.2,.8,.2,1) calc(var(--d,0s) + .35s)}
-#awn{--w:clamp(48px,12.5vw,150px);display:none;position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:visible}
+#awn{--w:clamp(48px,12.5vw,150px);display:none;position:absolute;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:9999;pointer-events:none;overflow:visible}
 html.pre #awn,html.go:not(.done) #awn{display:block}
 #awn .aw{position:absolute;inset:0;background:linear-gradient(90deg,var(--red) 50%,#fff 50%) 0 0/calc(var(--w)*2) 100%;filter:drop-shadow(0 8px 12px rgba(0,0,0,.18));transform:translateY(0)}
 #awn .aw::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(var(--w)/2);background:radial-gradient(circle at calc(var(--w)/2) 0,var(--red) calc(var(--w)/2 - .5px),transparent calc(var(--w)/2)) 0 0/calc(var(--w)*2) 100% repeat-x,radial-gradient(circle at calc(var(--w)/2) 0,#fff calc(var(--w)/2 - .5px),transparent calc(var(--w)/2)) var(--w) 0/calc(var(--w)*2) 100% repeat-x}
