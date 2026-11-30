@@ -381,6 +381,11 @@ html.seen #awn{display:none!important}
 html.seen.go .rv{transition:opacity .6s ease var(--d,0s),transform .75s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
 @media(prefers-reduced-motion:reduce){#awn{display:none!important}}
 @media(prefers-reduced-motion:reduce){html.pre .rv{transform:none}html.go .rv{transition:opacity .3s ease}}
+html.pre .sr,html.go .sr:not(.in){opacity:0;transform:translateY(16px)}
+html.go .sr.in{opacity:1;transform:none;transition:opacity .6s ease calc(var(--d,0s) + .35s),transform .75s cubic-bezier(.2,.8,.2,1) calc(var(--d,0s) + .35s)}
+html.seen.go .sr.in{transition:opacity .6s ease var(--d,0s),transform .75s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+html.go.done .sr.in{transition:opacity .6s ease var(--s,0s),transform .75s cubic-bezier(.2,.8,.2,1) var(--s,0s)}
+@media(prefers-reduced-motion:reduce){html.pre .sr,html.go .sr:not(.in){transform:none}html.go .sr.in,html.go.done .sr.in{transition:opacity .3s ease}}
 @media(min-width:600px) and (max-width:899px){
 .hero{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);column-gap:24px;align-content:start}
 .hero>*{grid-column:1}
@@ -468,9 +473,9 @@ button.mdh{border:0;background:none;padding:0}
 </div><p class="sw" aria-hidden="true">THIS IS JAMUN<span class="ar"> →</span></p></div>
 </section>
 <section id="flavours">
-<h2>FLAVOURS<i class="bl" aria-hidden="true"></i></h2>
-<p class="sub">Split open and dripped warm.</p>
-<div class="fxs" id="fxs">
+<h2 class="sr" style="--d:.7s;--s:0s">FLAVOURS<i class="bl" aria-hidden="true"></i></h2>
+<p class="sub sr" style="--d:.78s;--s:.08s">Split open and dripped warm.</p>
+<div class="fxs sr" id="fxs" style="--d:.86s;--s:.16s">
 <div class="fx"><i class="n">01 / 06</i><div class="fg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="fxg0" cx=".3" cy=".24" r=".9"><stop offset="0" stop-color="#f2bb78"/><stop offset=".26" stop-color="#d4823f"/><stop offset=".55" stop-color="#a64f1d"/><stop offset=".82" stop-color="#74320f"/><stop offset="1" stop-color="#55230a"/></radialGradient><radialGradient id="fxs0" cx=".3" cy=".24" r="1.02"><stop offset=".42" stop-color="#1e0800" stop-opacity="0"/><stop offset=".64" stop-color="#1e0800" stop-opacity=".24"/><stop offset=".82" stop-color="#140500" stop-opacity=".55"/></radialGradient><radialGradient id="fxb0" cx=".84" cy=".9" r=".24"><stop offset="0" stop-color="#ffa555" stop-opacity=".3"/><stop offset="1" stop-color="#ffa555" stop-opacity="0"/></radialGradient><radialGradient id="fxh0"><stop offset="0" stop-color="#fff" stop-opacity=".92"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="fxh1"><stop offset="0" stop-color="#ffecce" stop-opacity=".4"/><stop offset="1" stop-color="#ffecce" stop-opacity="0"/></radialGradient><radialGradient id="fxgs0"><stop offset="0" stop-color="#2d1204" stop-opacity=".30"/><stop offset="1" stop-color="#2d1204" stop-opacity="0"/></radialGradient></defs><ellipse cx="52" cy="93" rx="30" ry="5" fill="url(#fxgs0)"/><circle cx="50" cy="58" r="34" fill="url(#fxg0)"/><circle cx="50" cy="58" r="34" fill="url(#fxs0)"/><circle cx="50" cy="58" r="34" fill="url(#fxb0)"/><ellipse cx="40.5" cy="42" rx="14" ry="8.5" transform="rotate(-32 40.5 42)" fill="url(#fxh1)"/><ellipse cx="38.5" cy="40.5" rx="6.5" ry="3.6" transform="rotate(-34 38.5 40.5)" fill="url(#fxh0)"/></svg></div><b>The<br>Original</b><span>Warm gulab jamun <br class="m">in rose-cardamom syrup</span></div>
 <div class="fx"><i class="n">02 / 06</i><div class="fg"><i class="nw" aria-hidden="true"><i class="nj nu"><em></em><u></u></i></i></div><b>Dreamy<br>Nutella</b><span>Split with Nutella® <br class="m">dripped through</span></div>
 <div class="fx"><i class="n">03 / 06</i><div class="fg"><i class="nw" aria-hidden="true"><i class="nj bi" style="--f:linear-gradient(#e8aa55,#b3702a)"><em></em><u></u></i></i></div><b>Caramelised<br>Biscoff</b><span>Split with Biscoff® sauce dripped through</span></div>
@@ -623,6 +628,11 @@ sc.addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(upd)},{pas
 window.addEventListener('load',home);window.addEventListener('resize',home);home();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(home);
 })();
+</script>
+<script>(function(){try{var h=document.documentElement,sec=document.getElementById('flavours');if(!sec)return;var els=sec.querySelectorAll('.sr');function show(){for(var i=0;i<els.length;i++)els[i].classList.add('in')}
+if(!('IntersectionObserver' in window)){show();return}
+function arm(){if(h.classList.contains('go')||!h.classList.contains('pre'))show();else{var mo=new MutationObserver(function(){if(h.classList.contains('go')){mo.disconnect();show()}});mo.observe(h,{attributes:true,attributeFilter:['class']})}}
+var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)if(es[i].isIntersecting){io.disconnect();arm();break}},{threshold:.08,rootMargin:'0px 0px -6% 0px'});io.observe(sec)}catch(e){var a=document.querySelectorAll('.sr');for(var i=0;i<a.length;i++)a[i].classList.add('in')}})();
 </script>
 </body>
 </html>
