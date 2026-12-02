@@ -608,7 +608,7 @@ var w=window.innerWidth,t;window.addEventListener('resize',function(){clearTimeo
 </script>
 <script>
 (function(){var f=document.getElementById('findus'),ft=document.querySelector('footer'),nav=document.getElementById('nav');if(!f||!ft||!nav)return;
-function fit(){ft.style.paddingBottom='';
+function fit(){ft.style.paddingBottom='';if(window.matchMedia('(min-width:600px) and (max-width:899px)').matches)return;
 var target=f.getBoundingClientRect().top+window.pageYOffset-(parseFloat(getComputedStyle(f).scrollMarginTop)||0)-nav.offsetHeight,max=document.documentElement.scrollHeight-window.innerHeight,deficit=Math.ceil(target-max);
 if(deficit>0)ft.style.paddingBottom=(parseFloat(getComputedStyle(ft).paddingBottom)+deficit)+'px'}
 fit();window.addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
