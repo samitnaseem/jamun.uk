@@ -394,6 +394,7 @@ html.seen #awn{display:none!important}
 html.lv0 #awn{display:block!important;position:fixed}
 html.lv0 #awn .aw{transform:translateY(calc(-100% - var(--w)));transition:none}
 html.lv1 #awn .aw{transform:translateY(0);transition:transform .65s cubic-bezier(.65,0,.25,1)}
+html.rs #awn{position:fixed}
 html.seen.go .rv{transition:opacity .6s ease var(--d,0s),transform .75s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
 @media(prefers-reduced-motion:reduce){#awn{display:none!important}}
 @media(prefers-reduced-motion:reduce){html.pre .rv{transform:none}html.go .rv{transition:opacity .3s ease}}
@@ -654,7 +655,7 @@ if(!('IntersectionObserver' in window)){show();return}
 function arm(){if(h.classList.contains('go')||!h.classList.contains('pre'))show();else{var mo=new MutationObserver(function(){if(h.classList.contains('go')){mo.disconnect();show()}});mo.observe(h,{attributes:true,attributeFilter:['class']})}}
 var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)if(es[i].isIntersecting){io.disconnect();arm();break}},{threshold:.08,rootMargin:'0px 0px -6% 0px'});io.observe(sec)}catch(e){var a=document.querySelectorAll('.sr');for(var i=0;i<a.length;i++)a[i].classList.add('in')}})();
 </script>
-<script>(function(){var y=0;try{y=+sessionStorage.getItem('jamunY')||0;sessionStorage.removeItem('jamunY')}catch(e){}if(!y||(document.referrer&&!/\/privacy/.test(document.referrer)))return;function g(){window.scrollTo({top:y,left:0,behavior:'instant'})}g();addEventListener('load',g);setTimeout(g,400)})()</script>
+<script>(function(){var y=0;try{y=+sessionStorage.getItem('jamunY')||0;sessionStorage.removeItem('jamunY')}catch(e){}if(!y||(document.referrer&&!/\/privacy/.test(document.referrer)))return;document.documentElement.classList.add('rs');function g(){window.scrollTo({top:y,left:0,behavior:'instant'})}g();addEventListener('load',g);setTimeout(g,400)})()</script>
 <script>(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="/privacy"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();try{sessionStorage.setItem('jamunNav','1');sessionStorage.setItem('jamunY',String(Math.round(window.pageYOffset)))}catch(_){}d.classList.add('lv0');void d.offsetHeight;d.classList.add('lv1');setTimeout(function(){location.href=a.href},700)});addEventListener('pageshow',function(e){if(e.persisted)d.classList.remove('lv0','lv1')})})()</script>
 </body>
 </html>
