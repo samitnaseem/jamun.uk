@@ -547,7 +547,8 @@ br.k4{display:none}
 <p><span>Nutella or Biscoff</span><span>+£0.99</span></p></div>
 </section>
 
-<section aria-labelledby="story-h" style="max-width:640px;margin:48px auto;padding:0 20px;text-align:center"><h2 id="story-h" style="color:#cf1f46;text-transform:uppercase">Why JAMUN?</h2><p style="line-height:1.7">Gulab jamun is a much-loved South Asian sweet, but plenty of people have never tried it. We started JAMUN to change that, with familiar flavours, split open and dripped warm in front of you.</p></section>
+<section aria-labelledby="story-h" style="max-width:640px;margin:48px auto;padding:0 20px;text-align:center"><h2 id="story-h" style="color:#cf1f46;text-transform:uppercase">Why JAMUN?</h2><p style="line-height:1.7;font-size:15px">Gulab jamuns may be from Asia, but that doesn’t mean they have to stay there — we want everyone to taste gulab jamun.<br>So we’re making an unfamiliar dessert familiar, with flavours you already love.</p></section>
+<section aria-labelledby="faq-h" style="max-width:640px;margin:48px auto;padding:0 20px"><h2 id="faq-h" style="color:#cf1f46;text-transform:uppercase;text-align:center">Questions</h2><details style="background:#fff;border-radius:16px;padding:14px 18px;margin:8px 0"><summary style="font-weight:600;cursor:pointer">What are gulab jamuns?</summary><p style="margin:8px 0 0;line-height:1.6">Gulab jamuns are soft, round, golden sweets soaked in rose-cardamom syrup.</p></details><details style="background:#fff;border-radius:16px;padding:14px 18px;margin:8px 0"><summary style="font-weight:600;cursor:pointer">Are they served warm?</summary><p style="margin:8px 0 0;line-height:1.6">Yes, we serve them warm.</p></details><details style="background:#fff;border-radius:16px;padding:14px 18px;margin:8px 0"><summary style="font-weight:600;cursor:pointer">Can I mix flavours in a cup?</summary><p style="margin:8px 0 0;line-height:1.6">Yes, pick any flavours you like.</p></details><details style="background:#fff;border-radius:16px;padding:14px 18px;margin:8px 0"><summary style="font-weight:600;cursor:pointer">Can I take them away?</summary><p style="margin:8px 0 0;line-height:1.6">Yes, they’re made to take away.</p></details><p style="text-align:center;margin-top:24px"><a id="vote" href="https://ig.me/m/jamun.uk" target="_blank" rel="noopener" style="display:inline-block;background:#cf1f46;color:#fff;border-radius:99px;padding:14px 24px;font-weight:700;text-decoration:none">Vote for the next flavour</a><br><small>Send us your pick on Instagram.</small></p></section>
 <section class="find" id="findus">
 <h2>Find Us</h2>
 <p>Coming soon to Manchester.<br>Follow us on Instagram to be the first to know <br class="d">when we split open our first gulab jamun.</p>
@@ -683,6 +684,76 @@ sc.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.butt
 window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-x0;if(!moved&&Math.abs(dx)>4){moved=true;sc.classList.add('drag');sc.style.scrollSnapType='none'}if(moved)sc.scrollLeft=s0-dx});
 function end(){if(!down)return;down=false;if(!moved)return;sc.classList.remove('drag');var t=target();sc.style.scrollSnapType='';sc.scrollTo({left:t,behavior:'smooth'})}
 window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+})();
+</script>
+<style>
+#vote{transition:transform .2s,translate .25s ease;text-transform:uppercase;letter-spacing:.08em;font-weight:800!important;font-size:.8rem;white-space:nowrap}
+@media(hover:hover){#vote:hover{translate:0 -3px}}
+#vote:active{transform:scale(.96)}
+.up{opacity:0;transform:translateY(24px)}
+.up.in{opacity:1;transform:none;transition:opacity .6s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.up{opacity:1;transform:none}#vote{transition:none}}
+@media print{.up{opacity:1;transform:none}}
+</style>
+<script>
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('#singles,#cups,section[aria-labelledby="story-h"],#faq-h,#faq-h~p,#findus,footer').forEach(function(n){n.classList.add('up');io.observe(n)});
+}
+document.querySelectorAll('details').forEach(function(d){
+var q=d.querySelector('summary'),an;
+q.addEventListener('click',function(e){
+if(!d.animate)return;
+e.preventDefault();
+var from=d.offsetHeight,closing=d.open&&d.dataset.c!=='1';
+if(an)an.cancel();
+d.dataset.c=closing?'1':'';
+d.style.overflow='hidden';
+if(!closing)d.open=true;
+var cs=getComputedStyle(d),shut=q.offsetHeight+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+var to=closing?shut:d.offsetHeight;
+an=d.animate({height:[from+'px',to+'px']},{duration:280,easing:'ease'});
+an.onfinish=function(){if(closing)d.open=false;d.dataset.c='';d.style.overflow=''};
+});
+});
+})();
+</script>
+<style>
+#faq-h~details{transition:background-color .28s ease,color .28s ease}
+#faq-h~details[open]:not([data-c="1"]){background:#2d170d!important;color:#fff}
+@media(prefers-reduced-motion:reduce){#faq-h~details{transition:none}}
+</style>
+<style>
+#faq-h~details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#faq-h~details>summary::-webkit-details-marker{display:none}
+#faq-h~details>summary::after{content:"+";font-size:1.5rem;line-height:1;transition:transform .28s ease}
+#faq-h~details[open]:not([data-c="1"])>summary::after{transform:rotate(45deg)}
+#faq-h~details>p{opacity:0;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease}
+#faq-h~details[open]:not([data-c="1"])>p{opacity:1;transform:none;transition:opacity .3s ease .12s,transform .3s ease .12s}
+@media(prefers-reduced-motion:reduce){#faq-h~details>summary::after,#faq-h~details>p{transition:none!important;transform:none}#faq-h~details[open]>summary::after{transform:rotate(45deg)}}
+</style>
+<script>
+(function(){
+var all=[].slice.call(document.querySelectorAll('#faq-h~details'));
+all.forEach(function(d){d.addEventListener('toggle',function(){
+if(!d.open||d.dataset.c==='1')return;
+all.forEach(function(o){if(o!==d&&o.open&&o.dataset.c!=='1')o.querySelector('summary').click()});
+})});
+})();
+</script>
+<script>
+(function(){
+var all=[].slice.call(document.querySelectorAll('#faq-h~details'));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)||!all[0].animate)return;
+all.forEach(function(d){d.style.opacity='0'});
+var io=new IntersectionObserver(function(es){
+if(!es[0].isIntersecting&&es[0].boundingClientRect.top>0)return;
+io.disconnect();
+all.forEach(function(d,i){d.style.opacity='';d.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:600,delay:i*140,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})});
+},{rootMargin:'0px 0px -6% 0px'});
+io.observe(all[0]);
 })();
 </script>
 </body>
