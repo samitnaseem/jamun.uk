@@ -665,6 +665,8 @@ br.k4{display:none}
 #build #bo{cursor:default}
 #build #bo{pointer-events:none}
 #build #bo.full,#build #bo.full:disabled{background:transparent;box-shadow:none;color:var(--ink);opacity:1;cursor:default}
+/* tablets held upright: the whole builder, 30% bigger */
+@media(min-width:700px) and (min-height:900px) and (orientation:portrait){#build{transform:scale(1.3);transform-origin:top center;margin-bottom:200px}#build .stage{left:28px}}
 </style>
 <h2>Create your cup</h2>
 <p class="sub">Pick a size, then your flavours.</p>
