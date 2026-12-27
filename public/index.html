@@ -570,17 +570,14 @@ br.k4{display:none}
 #build .dial{right:8px;width:188px;padding-left:70px;box-sizing:border-box;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;mask-image:linear-gradient(transparent,#000 18% 82%,transparent)}
 #build .dial>div{height:66px;scroll-snap-align:center;display:grid;place-items:center}
 #build .dial button{position:relative;width:50px;height:50px;background:#fff center 63.5%/208% no-repeat;font-size:.8rem;box-shadow:0 3px 7px #0003;transition:width .2s,height .2s}
-#build .dial>div{position:relative;z-index:1;top:0;transition:top .2s}
-#build .dial>div.on+div{top:20px}
-#build .dial>div:has(+.on){top:-20px}
-#build .dial>div.on{z-index:0}
+#build .dial>div{position:relative;z-index:1}
 #build .dial>div::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;translate:-50% -46.75%;width:0;height:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-22%20-22%20144%20154%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20gradientUnits%3D%27userSpaceOnUse%27%20cx%3D%2747%27%20cy%3D%2745%27%20r%3D%2757%27%3E%3Cstop%20offset%3D%27.68%27%20stop-color%3D%27%23d31c47%27/%3E%3Cstop%20offset%3D%27.86%27%20stop-color%3D%27%23bd143b%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%238e0828%27/%3E%3C/radialGradient%3E%3ClinearGradient%20id%3D%27h%27%20gradientUnits%3D%27userSpaceOnUse%27%20x1%3D%279%27%20y1%3D%2762%27%20x2%3D%2768%27%20y2%3D%2710%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ff8fa6%27%20stop-opacity%3D%270%27/%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%23ff9fb3%27/%3E%3Cstop%20offset%3D%27.62%27%20stop-color%3D%27%23fff%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23ff8fa6%27%20stop-opacity%3D%270%27/%3E%3C/linearGradient%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-60%25%27%20y%3D%27-60%25%27%20width%3D%27220%25%27%20height%3D%27220%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%278%27/%3E%3C/filter%3E%3Cfilter%20id%3D%27b%27%20x%3D%27-30%25%27%20y%3D%27-30%25%27%20width%3D%27160%25%27%20height%3D%27160%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%27.6%27/%3E%3C/filter%3E%3C/defs%3E%3Cpath%20d%3D%27M50%200A50%2050%200%201%201%2050%20100A50%2050%200%201%201%2050%200Z%27%20transform%3D%27translate%280%204%29%27%20fill%3D%27%236b1026%27%20opacity%3D%27.42%27%20filter%3D%27url%28%23s%29%27/%3E%3Cpath%20d%3D%27M50%200A50%2050%200%201%201%2050%20100A50%2050%200%201%201%2050%200Z%27%20fill%3D%27url%28%23g%29%27/%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%20filter%3D%27url%28%23b%29%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2741%27%20stroke%3D%27%23ff6f8d%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M9.6%2057A41%2041%200%200%201%2066%2012.3%27%20stroke%3D%27url%28%23h%29%27%20stroke-width%3D%273.4%27/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:0;pointer-events:none;transition:width .2s,height .2s,opacity .2s}
 #build .dial>div:has(button[data-n])::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-22%20-22%20144%20154%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27g%27%20gradientUnits%3D%27userSpaceOnUse%27%20cx%3D%2747%27%20cy%3D%2745%27%20r%3D%2757%27%3E%3Cstop%20offset%3D%27.68%27%20stop-color%3D%27%23d31c47%27/%3E%3Cstop%20offset%3D%27.86%27%20stop-color%3D%27%23bd143b%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%238e0828%27/%3E%3C/radialGradient%3E%3ClinearGradient%20id%3D%27h%27%20gradientUnits%3D%27userSpaceOnUse%27%20x1%3D%279%27%20y1%3D%2762%27%20x2%3D%2768%27%20y2%3D%2710%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ff8fa6%27%20stop-opacity%3D%270%27/%3E%3Cstop%20offset%3D%27.45%27%20stop-color%3D%27%23ff9fb3%27/%3E%3Cstop%20offset%3D%27.62%27%20stop-color%3D%27%23fff%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23ff8fa6%27%20stop-opacity%3D%270%27/%3E%3C/linearGradient%3E%3Cfilter%20id%3D%27s%27%20x%3D%27-60%25%27%20y%3D%27-60%25%27%20width%3D%27220%25%27%20height%3D%27220%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%278%27/%3E%3C/filter%3E%3Cfilter%20id%3D%27b%27%20x%3D%27-30%25%27%20y%3D%27-30%25%27%20width%3D%27160%25%27%20height%3D%27160%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%27.6%27/%3E%3C/filter%3E%3C/defs%3E%3Cpath%20d%3D%27M17.9%2088.3C24%2095%2025%20105.5%2039%20105.5H61C75%20105.5%2076%2095%2082.1%2088.3A50%2050%200%201%200%2017.9%2088.3Z%27%20transform%3D%27translate%280%204%29%27%20fill%3D%27%236b1026%27%20opacity%3D%27.42%27%20filter%3D%27url%28%23s%29%27/%3E%3Cpath%20d%3D%27M17.9%2088.3C24%2095%2025%20105.5%2039%20105.5H61C75%20105.5%2076%2095%2082.1%2088.3A50%2050%200%201%200%2017.9%2088.3Z%27%20fill%3D%27url%28%23g%29%27/%3E%3Cg%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%20filter%3D%27url%28%23b%29%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2741%27%20stroke%3D%27%23ff6f8d%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%272%27/%3E%3Cpath%20d%3D%27M9.6%2057A41%2041%200%200%201%2066%2012.3%27%20stroke%3D%27url%28%23h%29%27%20stroke-width%3D%273.4%27/%3E%3C/g%3E%3C/svg%3E")}
 #build .dial>div:not(.on):has(button[data-n])::before{width:92px;height:98px;opacity:1}
 #build .dial>div.on::before{width:135px;height:144px;opacity:1}
 #build .dial .on button{width:64px;height:64px;box-shadow:0 4px 7px #3d000f4d}
 #build .dial button[data-n]::before{content:attr(data-n);position:absolute;left:50%;translate:-50% 0;bottom:-11px;z-index:2;width:34px;height:19px;line-height:19px;text-align:center;background:var(--red);color:#fff;border-radius:99px;font-size:.68rem;font-weight:800}
-#build .dial .on button[data-n]::before{bottom:-18px;width:54px;height:32px;line-height:32px;font-size:1.05rem;box-shadow:0 1px 3px #5a001866,inset 0 1px 1px #ff8fa666}
+#build .dial .on button[data-n]::before{bottom:-14px;width:40px;height:23px;line-height:23px;font-size:.8rem;box-shadow:0 1px 3px #5a001866,inset 0 1px 1px #ff8fa666}
 #build .gl{top:72px;color:var(--mute);z-index:3}
 #build .stage{left:4px;width:250px;height:280px}
 #build .pile button{position:absolute;width:78px;height:78px;background:center 65%/200% no-repeat;box-shadow:none;animation:drop .45s cubic-bezier(.3,1.4,.5,1)}
@@ -616,11 +613,11 @@ br.k4{display:none}
 #build .bar #bo{white-space:nowrap}
 #build .ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #build #bc{display:grid;place-items:center}
-#build .dial>div:not(.on):nth-child(1){z-index:6}
-#build .dial>div:not(.on):nth-child(2){z-index:5}
-#build .dial>div:not(.on):nth-child(3){z-index:4}
-#build .dial>div:not(.on):nth-child(4){z-index:3}
-#build .dial>div:not(.on):nth-child(5){z-index:2}
+
+
+
+
+
 @media(max-width:360px){
 #build .bar{gap:6px;align-items:center}
 #build .bar .pl{width:46px;height:46px}
@@ -647,6 +644,9 @@ br.k4{display:none}
 @media(prefers-reduced-motion:reduce){
 #build .cp,#build .cb{transition:none}
 }
+#build .dial{top:62px;bottom:122px;right:0;padding-right:8px;mask-image:linear-gradient(transparent,#000 6% 94%,transparent)}
+#build .gl{left:16px;right:auto}
+#build .dial.nt *,#build .dial.nt *::before{transition:none!important}
 </style>
 <h2>Create your cup</h2>
 <p class="sub">Pick a size, then your flavours.</p>
@@ -655,7 +655,7 @@ br.k4{display:none}
 
 <button type="button" class="a sp" id="br">Surprise me</button>
 <div class="a sizes" id="bs" role="group" aria-label="Cup size"></div>
-<div class="a gl" id="gl"></div><div class="a dial" id="bd"></div>
+<div class="a gl" id="gl" aria-live="polite"></div><div class="a dial" id="bd"></div>
 <div class="a stage"><div class="cb"></div><div class="pile" id="bp"></div><div class="cp" role="img" aria-label="jamun gulab jamuns"></div></div>
 <div class="a tip" id="tp" role="status"></div><div class="a nm" id="bn"></div>
 <button type="button" class="a" id="bc" aria-label="Start again"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/></svg></button>
@@ -667,6 +667,7 @@ var $=function(i){return document.getElementById(i)},spin=false,out=null,I=[],z=
 P={3:[[-33,96],[0,116],[33,96]],4:[[-43,113],[0,96],[43,113],[0,128]],5:[[-51,96],[0,104],[51,96],[-34,128],[34,128]]};
 var S=[['Small',3,7.99],['Medium',4,8.99],['Large',5,9.99]].map(function(a){return{n:a[0],s:a[1],p:a[2]}});
 ['Original','Nutella','Biscoff','Oreo','Strawberry','Kunafa'].forEach(function(n,k){I.push({g:'Flavours',n:n,k:k?k+3:0,t:['#fdf1e4','#f1e2d8','#f9e6cc','#ebebee','#fde3e8','#ebf1d6'][k]})});
+var N=I.length,mid=0,pos=0;
 var size=function(){return S[z].s},K=[.8,.91,1],drop=function(){return Math.round((1-K[z])*180)},was=0;
 function pic(k){var m=document.querySelector('img[data-j="'+k+'"]');return m?'url("'+m.src+'")':''}
 function count(i){return c.filter(function(x){return x==i}).length}
@@ -680,6 +681,9 @@ function price(to){if(to==goal)return;goal=to;cancelAnimationFrame(raf);var el=$
 raf=requestAnimationFrame(function(t0){var from=shown;if(to==from||matchMedia('(prefers-reduced-motion:reduce)').matches){set(to);return}
 if(el.animate)el.animate([{translate:'0 0',easing:'ease-out'},{translate:'0 '+(to>from?'-.24em':'.24em'),offset:.37,easing:'ease-in-out'},{translate:'0 0'}],270);
 (function step(t){var k=Math.max(0,Math.min(1,(t-t0)/400));set(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)raf=requestAnimationFrame(step)})(t0)})}
+function title(t,s){var n=$('bn');if(n.firstChild&&n.firstChild.textContent==t){n.lastChild.textContent=s;return}
+var first=!n.firstChild;n.innerHTML='<span style="display:inline-block"></span><small></small>';var el=n.firstChild;el.textContent=t;n.lastChild.textContent=s;
+if(!first&&el.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)el.animate([{opacity:0,filter:'blur(6px)',translate:'0 6px'},{opacity:1,filter:'blur(0)',translate:'0 0'}],{duration:250,easing:'ease-out'})}
 function mark(n){$('bs').style.setProperty('--i',n);[].forEach.call($('bs').children,function(b,k){b.setAttribute('aria-pressed',k==n)})}
 function draw(){
 mark(z);
@@ -687,22 +691,23 @@ var p=$('bp');p.textContent='';
 c.forEach(function(f,k){var b=document.createElement('button'),x=P[size()][k];b.type='button';b.style.cssText='left:'+(86+x[0])+'px;bottom:'+(x[1]+56-drop())+'px;z-index:'+(60-Math.round(x[1]/4));b.style.backgroundImage=pic(I[f].k);b.setAttribute('aria-label','Remove '+I[f].n);if(k!=last)b.style.animation='none';b.onclick=function(e){take(f);if(!e.detail)$('ba').focus()};p.appendChild(b)});last=c.length;
 $('bx').querySelectorAll('.cb,.cp').forEach(function(el){el.style.scale=K[z]});
 if(I[on].g=='Flavours'&&c.length<size()){var h=document.createElement('button'),y=P[size()][c.length];h.type='button';h.style.cssText='left:'+(86+y[0])+'px;bottom:'+(y[1]+56-drop())+'px;z-index:'+(60-Math.round(y[1]/4))+';opacity:.7;outline:2px dashed #ce1f45;animation:none';h.style.backgroundImage=pic(I[on].k);h.setAttribute('aria-label','Drop '+I[on].n+' in the cup');var f=on;h.onclick=function(){add(f)};p.appendChild(h)}
-[].forEach.call(d.children,function(w,i){var b=w.firstChild,n=I[i].g=='Flavours'?count(i):q==i?1:0;w.classList.toggle('on',i==on);if(n)b.setAttribute('data-n',n+'×');else b.removeAttribute('data-n')});
+[].forEach.call(d.children,function(w,i){var b=w.firstChild,f=i%N,n=I[f].g=='Flavours'?count(f):q==f?1:0;w.classList.toggle('on',i==pos);b.tabIndex=i==pos?0:-1;b.setAttribute('aria-label',I[f].n+(n?', '+n+' in cup':''));if(i==pos)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');if(n)b.setAttribute('data-n',n+'×');else b.removeAttribute('data-n')});
 var od=Math.round((1-K[was])*180);if(was!=z&&p.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)[].forEach.call(p.children,function(b){b.animate([{translate:'0 '+(od-drop())+'px'},{translate:'0 0'}],{duration:350,easing:'cubic-bezier(.4,0,.2,1)'})});was=z;
 var o=I[on],has=o.g=='Flavours'?count(on)>0:q==on,used=o.g=='Flavours'?c.length:0;
 $('gl').textContent=used+' of '+size();$('bc').hidden=!c.length&&!spin;
-$('bn').innerHTML=o.n+' Jamun'+'<small>'+(o.g=='Sauce'?'+£'+o.p.toFixed(2):(count(on)?'In your cup: '+count(on):(c.length==size()?'Cup is full':'Tap it to drop it in')))+'</small>';
+title(o.n+' Jamun',(o.g=='Sauce'?'+£'+o.p.toFixed(2):(count(on)?'In your cup: '+count(on):(c.length==size()?'Cup is full':'Tap + to drop it in'))));
 $('ba').disabled=c.length==size();$('ba').style.opacity=c.length==size()?.4:1;$('ba').setAttribute('aria-label','Add '+o.n);if(has&&out){out.cancel();out=null}if(c.length)$('bc').getAnimations&&$('bc').getAnimations().forEach(function(x){x.cancel()});$('mn').hidden=!has&&!out;
 var full=c.length==size(),total=S[z].p,sp=$('bo').children;
 sp[0].textContent=full?'Save my cup':'Pick '+(size()-c.length)+' more';price(total);$('bo').disabled=!full;}
-function focus(i){on=i;draw()}
+function focus(i){pos=i;on=i%N;draw();arc()}
 var aim=-1,at2;function free(){aim=-1;clearTimeout(at2)}
 function go(i){aim=i;clearTimeout(at2);at2=setTimeout(free,900);d.scrollTo({top:i*66,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 var pad=(d.clientHeight-66)/2;d.style.paddingBlock=pad+'px';d.style.boxSizing='border-box';
 I.forEach(function(o,i){var w=document.createElement('div'),b=document.createElement('button');b.type='button';b.setAttribute('aria-label',o.n);
 if('k' in o)b.style.backgroundImage=pic(o.k);else b.style.backgroundImage='radial-gradient(circle,'+o.col+' 55%,#fff 58%)';
 if(o.col)b.style.backgroundSize='100%';
-b.onclick=function(){focus(i);go(i);add(i)};w.appendChild(b);d.appendChild(w)});
+var still=false;b.onpointerdown=function(){still=i==pos&&(aim==i||Math.abs(d.scrollTop-i*66)<20)};
+b.onclick=function(e){if(!(e.detail?still:i==pos)){focus(i);go(i);return}go(i);add(i%N)};w.appendChild(b);d.appendChild(w)});
 S.forEach(function(o,k){var b=document.createElement('button');b.type='button';b.textContent=o.n[0];b.setAttribute('aria-label',o.n+', '+o.s+' pieces, £'+o.p);b.onclick=function(){pick(k)};$('bs').appendChild(b)});
 var sz=$('bs'),sx=null,drag=false,at=0;
 var z0=0,c0=[];
@@ -712,12 +717,13 @@ sz.onpointerdown=function(e){sx=e.clientX;drag=false};
 sz.onpointermove=function(e){if(sx===null||(e.pointerType=='mouse'&&!e.buttons))return;if(!drag){if(Math.abs(e.clientX-sx)<6)return;drag=true;z0=z;c0=c.slice();sz.setPointerCapture(e.pointerId)}at=under(e.clientX);if(at!=z)show(at)};
 sz.onpointerup=function(){if(drag){show(z0);if(at!=z0)pick(at)}sx=null;drag=false};
 sz.onpointercancel=function(){if(drag)show(z0);sx=null;drag=false};
-function arc(){[].forEach.call(d.children,function(w,k){var o=Math.abs(k-d.scrollTop/66);w.style.translate=Math.min(o*o*6,26)+'px'})}
-d.onscroll=function(){arc();var i=Math.max(0,Math.min(I.length-1,Math.round(d.scrollTop/66)));if(aim>-1){if(Math.abs(d.scrollTop-aim*66)<2)free();return}if(i!=on)focus(i)};
+d.addEventListener('keydown',function(e){var s=e.key=='ArrowDown'?1:e.key=='ArrowUp'?-1:0;if(!s)return;e.preventDefault();var to=pos+s;if(to<0||to>=d.children.length)return;focus(to);go(to);d.children[to].firstChild.focus({preventScroll:true})});
+function arc(){[].forEach.call(d.children,function(w,k){var o=k-d.scrollTop/66,t=(o+Math.max(-1,Math.min(1,o))*.3)*.345,far=Math.abs(t)>1.5;w.style.visibility=far?'hidden':'';w.style.zIndex=k==pos?1:10-Math.min(9,Math.round(Math.abs(o)));w.style.translate=far?'':180*(1-Math.cos(t))+'px '+(180*Math.sin(t)-o*66)+'px'})}
+d.onscroll=function(){arc();var i=Math.max(0,Math.min(d.children.length-1,Math.round(d.scrollTop/66)));if(aim>-1){if(Math.abs(d.scrollTop-aim*66)<2)free();return}if(i!=pos)focus(i)};
 ['touchstart','pointerdown','wheel'].forEach(function(t){d.addEventListener(t,free,{passive:true})});
 d.addEventListener('click',function(e){if(e.target!=d&&e.target.parentNode!=d)return;var b=document.elementsFromPoint(e.clientX,e.clientY).filter(function(x){return x.parentNode==$('bp')})[0];if(b)b.click()});
-$('ba').onclick=function(){add(on)};$('mn').onclick=function(){take(on)};
-function reset(){c=[];q=-1;done=false;clearTimeout(tm);$('tp').textContent='';go(0);focus(0)}
+$('ba').onclick=function(){add(on);if(this.disabled)$('bo').focus()};$('mn').onclick=function(){take(on)};
+function reset(){c=[];q=-1;done=false;clearTimeout(tm);$('tp').textContent='';go(mid);focus(mid)}
 $('bc').onclick=function(){if(spin)return;var b=this,v=b.firstElementChild,m=$('mn'),had=!m.hidden,w=m.offsetWidth;
 if(!v.animate||matchMedia('(prefers-reduced-motion:reduce)').matches){reset();return}
 var t={duration:600,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'},g=parseFloat(getComputedStyle(m.parentNode).columnGap)||0;spin=true;reset();
@@ -735,7 +741,7 @@ var bg=function(el){return getComputedStyle(el).backgroundImage};
 Promise.all([img(bg(cb)),img(bg(cp))].concat(balls.map(function(o){return img(pic(o.k))})).concat([document.fonts?document.fonts.load('800 64px Poppins').catch(function(){}):null])).then(function(r){
 var v=document.createElement('canvas');v.width=1080;v.height=1350;var x=v.getContext('2d');
 x.fillStyle='#fdf6ee';x.fillRect(0,0,1080,1350);x.textAlign='center';
-x.fillStyle='#ce1f45';x.font='800 72px Poppins,sans-serif';x.fillText('MY JAMUN CUP',540,140);
+x.fillStyle='#ce1f45';x.font='800 72px Poppins,sans-serif';x.fillText('MY JAMUN CUP',540,140);x.fillStyle='#2d170d';x.font='600 40px Poppins,sans-serif';x.fillText(name+' cup · £'+S[z].p.toFixed(2),540,205);x.fillStyle='#ce1f45';
 x.save();x.translate(540-125*3.4,190);x.scale(3.4,3.4);
 x.fillStyle='rgba(0,0,0,.09)';x.beginPath();x.ellipse(127,276,92*K[z],9,0,0,7);x.fill();
 x.drawImage(r[0],125-105*K[z],280-201*K[z],210*K[z],201*K[z]);
@@ -750,12 +756,12 @@ return new Promise(function(ok,no){v.toBlob(function(b){b?ok(b):no()},'image/png
 var save=function(){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='my-jamun-cup.png';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);tip('Picture saved')};
 var f;try{f=new File([b],'my-jamun-cup.png',{type:'image/png'})}catch(e){}
 if(f&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(e){if(e.name!='AbortError')save()});else save()}).catch(function(){busy=false;tip('Couldn’t make the picture. Take a screenshot instead.')})};
-d.scrollTop=0;focus(0);arc();requestAnimationFrame(function(){d.scrollTop=0;focus(0);arc()});addEventListener('resize',function(){d.style.paddingBlock=(d.clientHeight-66)/2+'px';arc()})});
+d.scrollTop=mid*66;focus(mid);requestAnimationFrame(function(){d.scrollTop=mid*66;focus(mid)});addEventListener('resize',function(){d.style.paddingBlock=(d.clientHeight-66)/2+'px';arc()})});
 </script>
 </section>
 
-<section aria-labelledby="story-h" style="max-width:640px;margin:48px auto;padding:0 20px;text-align:center"><h2 id="story-h" style="color:#cf1f46;text-transform:uppercase">Why JAMUN?</h2><p style="line-height:1.7;font-size:15px">Gulab jamuns may be from Asia, but that doesn’t mean they have to stay there — we want everyone to taste gulab jamun.<br>So we’re making an unfamiliar dessert feel familiar, with flavours you already love.</p></section>
-<section aria-labelledby="faq-h" style="max-width:640px;margin:48px auto;padding:0 20px"><h2 id="faq-h" style="color:#cf1f46;text-transform:uppercase;text-align:center">Questions</h2><details style="background:#fff;border-radius:16px;padding:14px 18px;margin:8px 0"><summary style="font-weight:600;cursor:pointer">What are gulab jamuns?</summary><p style="margin:8px 0 0;line-height:1.6">Gulab jamuns are soft, round, golden sweets soaked in rose-cardamom syrup.</p></details><details style="background:#fff;border-radius:16px;padding:14px 18px;margin:8px 0"><summary style="font-weight:600;cursor:pointer">Are they served warm?</summary><p style="margin:8px 0 0;line-height:1.6">Yes, we serve them warm.</p></details><details style="background:#fff;border-radius:16px;padding:14px 18px;margin:8px 0"><summary style="font-weight:600;cursor:pointer">Can I mix flavours in a cup?</summary><p style="margin:8px 0 0;line-height:1.6">Yes, pick any flavours you like.</p></details><details style="background:#fff;border-radius:16px;padding:14px 18px;margin:8px 0"><summary style="font-weight:600;cursor:pointer">Can I take them away?</summary><p style="margin:8px 0 0;line-height:1.6">Yes, they’re made to take away.</p></details><p style="text-align:center;margin-top:24px"><a id="vote" href="https://ig.me/m/jamun.uk" target="_blank" rel="noopener" style="display:inline-block;background:#cf1f46;color:#fff;border-radius:99px;padding:14px 24px;font-weight:700;text-decoration:none">Vote for the next flavour</a><br><small>Send us your pick on Instagram.</small></p></section>
+<section aria-labelledby="story-h" style="max-width:640px;margin:48px auto;padding:0 20px;text-align:center"><h2 id="story-h" style="color:var(--red);text-transform:uppercase">Why JAMUN?</h2><p style="line-height:1.7;font-size:15px">Gulab jamuns may be from Asia, but that doesn’t mean they have to stay there — we want everyone to taste gulab jamun.<br>So we’re making an unfamiliar dessert feel familiar, with flavours you already love.</p></section>
+<section aria-labelledby="faq-h" style="max-width:640px;margin:48px auto;padding:0 20px"><h2 id="faq-h" style="color:var(--red);text-transform:uppercase;text-align:center">Questions</h2><details style="background:#fff;border-radius:16px;padding:14px 18px;margin:8px 0"><summary style="font-weight:600;cursor:pointer">What are gulab jamuns?</summary><p style="margin:8px 0 0;line-height:1.6">Gulab jamuns are soft, round, golden sweets soaked in rose-cardamom syrup.</p></details><details style="background:#fff;border-radius:16px;padding:14px 18px;margin:8px 0"><summary style="font-weight:600;cursor:pointer">Are they served warm?</summary><p style="margin:8px 0 0;line-height:1.6">Yes, we serve them warm.</p></details><details style="background:#fff;border-radius:16px;padding:14px 18px;margin:8px 0"><summary style="font-weight:600;cursor:pointer">Can I mix flavours in a cup?</summary><p style="margin:8px 0 0;line-height:1.6">Yes, pick any flavours you like.</p></details><details style="background:#fff;border-radius:16px;padding:14px 18px;margin:8px 0"><summary style="font-weight:600;cursor:pointer">Can I take them away?</summary><p style="margin:8px 0 0;line-height:1.6">Yes, they’re made to take away.</p></details><p style="text-align:center;margin-top:24px"><a id="vote" href="https://ig.me/m/jamun.uk" target="_blank" rel="noopener" style="display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:14px 24px;font-weight:700;text-decoration:none">Vote for the next flavour</a><br><small>Send us your pick on Instagram.</small></p></section>
 <section class="find" id="findus">
 <h2>Find Us</h2>
 <p>Coming soon to Manchester.<br>Follow us on Instagram to be the first to know <br class="d">when we split open our first gulab jamun.</p>
