@@ -647,10 +647,6 @@ br.k4{display:none}
 #build .dial{top:62px;bottom:122px;right:0;padding-right:8px;mask-image:linear-gradient(transparent,#000 6% 94%,transparent)}
 #build .gl{left:16px;right:auto}
 #build .dial.nt *,#build .dial.nt *::before{transition:none!important}
-#build #cd{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:24px;box-sizing:border-box;background:#fff;color:var(--ink);text-align:center;overflow:hidden;touch-action:none;overscroll-behavior:none;cursor:none;user-select:none;-webkit-user-select:none}
-#build #cd[open]{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:min(14px,1.8vh)}
-#build #cd h2{font-size:min(28.85px,5.5vh)}#build #cs{font-size:min(1.5rem,4.5vh);font-weight:600}#build #cl{list-style:none;padding:0;font-size:min(1.7rem,5vh);font-weight:800;line-height:1.5}
-#build #cp{font-size:min(3rem,8vh);font-weight:800;color:var(--red)}#build #cx{min-width:180px;height:min(52px,11vh);background:var(--red);color:#fff;flex:none;font:800 .85rem Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 #build .nm{letter-spacing:.05em}#build .nm small{letter-spacing:normal}
 /* flat selection ring in place of the discs */
 #build .dial>div::before{content:none!important}
@@ -665,7 +661,10 @@ br.k4{display:none}
 #build .gl{width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:360px){#build .gl{width:1px}}
 @media(max-height:700px) and (min-width:361px){#build .gl{width:1px}}
-#build #cd:focus{outline:none}
+/* cup summary: same card as "What are they?" */
+#build #bo{cursor:default}
+#build #bo{pointer-events:none}
+#build #bo.full,#build #bo.full:disabled{background:transparent;box-shadow:none;color:var(--ink);opacity:1;cursor:default}
 </style>
 <h2>Create your cup</h2>
 <p class="sub">Pick a size, then your flavours.</p>
@@ -680,11 +679,11 @@ br.k4{display:none}
 <button type="button" class="a" id="bc" aria-label="Start again"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/></svg></button>
 <div class="a bar"><button type="button" class="pl" id="ba"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="pl" id="mn" aria-label="Remove one"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="bo"><span></span><span></span></button></div>
 </div>
-<dialog id="cd" aria-labelledby="ch" tabindex="-1"><h2 id="ch">My JAMUN cup</h2><p id="cs"></p><ul id="cl"></ul><p id="cp"></p><button type="button" id="cx">Close</button></dialog>
+
 <script>
 document.addEventListener('DOMContentLoaded',function(){
 var $=function(i){return document.getElementById(i)},spin=false,out=null,I=[],z=0,c=[],q=-1,on=0,last=0,done=false,tm,d=$('bd'),
-P={3:[[-33,96],[0,116],[33,96]],4:[[-43,113],[0,96],[43,113],[0,128]],5:[[-51,96],[0,104],[51,96],[-34,128],[34,128]]};
+P={3:[[-33,96],[0,116],[33,96]],4:[[-42,100],[0,92],[42,100],[0,122]],5:[[-51,96],[0,90],[51,96],[-34,128],[34,128]]};
 var S=[['Small',3,7.99],['Medium',4,8.99],['Large',5,9.99]].map(function(a){return{n:a[0],s:a[1],p:a[2]}});
 ['Original','Nutella','Biscoff','Oreo','Strawberry','Kunafa'].forEach(function(n,k){I.push({g:'Flavours',n:n,k:k?k+3:0,t:['#fdf1e4','#f1e2d8','#f9e6cc','#ebebee','#fde3e8','#ebf1d6'][k]})});
 var N=I.length,mid=0,pos=0;
@@ -718,7 +717,7 @@ $('gl').textContent=used+' of '+size();$('bc').hidden=!c.length&&!spin;
 title(o.n+' Jamun',(o.g=='Sauce'?'+£'+o.p.toFixed(2):(count(on)?'In your cup: '+count(on):(c.length==size()?'Cup is full':'Tap + to drop it in'))));
 $('ba').disabled=c.length==size();$('ba').style.opacity=c.length==size()?.4:1;$('ba').setAttribute('aria-label','Add '+o.n);if(has&&out){out.cancel();out=null}if(c.length)$('bc').getAnimations&&$('bc').getAnimations().forEach(function(x){x.cancel()});$('mn').hidden=!has&&!out;
 var full=c.length==size(),total=S[z].p,sp=$('bo').children;
-sp[0].textContent=full?'Show my cup':'Pick '+(size()-c.length)+' more';price(total);$('bo').disabled=!full;}
+sp[0].textContent=full?'Cup full':'Pick '+(size()-c.length)+' more';price(total);$('bo').disabled=true;$('bo').classList.toggle('full',full);}
 function focus(i){pos=i;on=i%N;draw();arc()}
 var aim=-1,at2;function free(){aim=-1;clearTimeout(at2)}
 function go(i){aim=i;clearTimeout(at2);at2=setTimeout(free,900);d.scrollTo({top:i*66,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
@@ -738,30 +737,29 @@ sz.onpointermove=function(e){if(sx===null||(e.pointerType=='mouse'&&!e.buttons))
 sz.onpointerup=function(){if(drag){show(z0);if(at!=z0)pick(at)}sx=null;drag=false};
 sz.onpointercancel=function(){if(drag)show(z0);sx=null;drag=false};
 d.addEventListener('keydown',function(e){var s=e.key=='ArrowDown'?1:e.key=='ArrowUp'?-1:0;if(!s)return;e.preventDefault();var to=pos+s;if(to<0||to>=d.children.length)return;focus(to);go(to);d.children[to].firstChild.focus({preventScroll:true})});
-function arc(){[].forEach.call(d.children,function(w,k){var o=k-d.scrollTop/66,t=(o+Math.max(-1,Math.min(1,o))*.3)*.345,far=Math.abs(t)>1.5;w.style.visibility=far?'hidden':'';w.style.zIndex=k==pos?1:10-Math.min(9,Math.round(Math.abs(o)));w.style.translate=far?'':180*(1-Math.cos(t))+'px '+(180*Math.sin(t)-o*66)+'px'})}
+function arc(){[].forEach.call(d.children,function(w,k){var o=k-d.scrollTop/66,t=(o+Math.max(-1,Math.min(1,o))*.3)*.345,far=Math.abs(t)>1.5;w.style.visibility=far?'hidden':'';w.style.zIndex=k==pos?1:10-Math.min(9,Math.round(Math.abs(o)));w.firstChild.style.translate=far?'':180*(1-Math.cos(t))+'px '+(180*Math.sin(t)-o*66)+'px'})}
 d.onscroll=function(){arc();var i=Math.max(0,Math.min(d.children.length-1,Math.round(d.scrollTop/66)));if(aim>-1){if(Math.abs(d.scrollTop-aim*66)<2)free();return}if(i!=pos)focus(i)};
 ['touchstart','pointerdown','wheel'].forEach(function(t){d.addEventListener(t,free,{passive:true})});
 d.addEventListener('click',function(e){if(e.target!=d&&e.target.parentNode!=d)return;var b=document.elementsFromPoint(e.clientX,e.clientY).filter(function(x){return x.parentNode==$('bp')})[0];if(b)b.click()});
-$('ba').onclick=function(){add(on);if(this.disabled)$('bo').focus()};$('mn').onclick=function(){take(on)};
+$('ba').onclick=function(){add(on)};$('mn').onclick=function(){take(on)};
 function reset(){c=[];q=-1;done=false;clearTimeout(tm);$('tp').textContent='';go(mid);focus(mid)}
 $('bc').onclick=function(){if(spin)return;var b=this,v=b.firstElementChild,m=$('mn'),had=!m.hidden,w=m.offsetWidth;
 if(!v.animate||matchMedia('(prefers-reduced-motion:reduce)').matches){reset();return}
-var t={duration:600,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'},g=parseFloat(getComputedStyle(m.parentNode).columnGap)||0;spin=true;reset();
+var t={duration:600,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'},g=parseFloat(getComputedStyle(m.parentNode).columnGap)||0;spin=true;
+// jamuns leave the way they came in: up and out, last one first
+var old=[].filter.call($('bp').children,function(x){return x.style.opacity!='0.7'});reset();
+old.forEach(function(x,k){x.style.animation='none';x.style.pointerEvents='none';x.tabIndex=-1;x.setAttribute('aria-hidden','true');$('bp').appendChild(x);
+x.animate([{translate:'0 0',opacity:1},{translate:'0 -130px',opacity:0}],{duration:240,delay:(old.length-1-k)*45,easing:'cubic-bezier(.4,0,1,1)',fill:'both'}).onfinish=function(){x.remove()}});
 var a=v.animate([{transform:'rotate(0deg)'},{transform:'rotate(-360deg)'}],t),f=b.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:600,fill:'forwards'});
 if(had){m.hidden=false;out=m.animate([{width:w+'px',minWidth:0,overflow:'hidden',marginRight:'0px',opacity:1},{width:'0px',minWidth:0,overflow:'hidden',marginRight:-g+'px',opacity:0}],t)}
 a.onfinish=a.oncancel=function(){spin=false;if(out){out.cancel();out=null}draw();a.cancel();f.cancel()}};
 $('br').onclick=function(){c=[];while(c.length<size())c.push(Math.random()*I.length|0);done=false;last=-1;draw();[].forEach.call($('bp').children,function(b,k){b.style.animation='';b.style.animationDelay=k*100+'ms';b.style.animationFillMode='backwards'})};
 
-$('bo').onclick=function(){$('cs').textContent=S[z].n;$('cl').textContent='';I.forEach(function(o,i){if(count(i)){var li=document.createElement('li');li.textContent=count(i)+' × '+o.n;$('cl').appendChild(li)}});$('cp').textContent='£'+S[z].p.toFixed(2);document.documentElement.style.overflow='hidden';$('cd').showModal();$('cd').focus()};
-$('cd').addEventListener('close',function(){document.documentElement.style.overflow=''});
-['touchmove','wheel'].forEach(function(t){$('cd').addEventListener(t,function(e){e.preventDefault()},{passive:false})});
-$('cx').onclick=function(){$('cd').close()};
+
 d.scrollTop=mid*66;focus(mid);requestAnimationFrame(function(){d.scrollTop=mid*66;focus(mid)});addEventListener('resize',function(){d.style.paddingBlock=(d.clientHeight-66)/2+'px';arc()})});
 </script>
 </section>
 
-<section aria-labelledby="story-h" style="max-width:640px;margin:48px auto;padding:0 20px;text-align:center"><h2 id="story-h" style="color:var(--red);text-transform:uppercase">Why JAMUN?</h2><p style="line-height:1.7;font-size:15px">Gulab jamuns may be from Asia, but that doesn’t mean they have to stay there — we want everyone to taste gulab jamun.<br>So we’re making an unfamiliar dessert feel familiar, with flavours you already love.</p></section>
-<section aria-labelledby="faq-h" style="max-width:640px;margin:48px auto;padding:0 20px"><h2 id="faq-h" style="color:var(--red);text-transform:uppercase;text-align:center">Questions</h2><details style="background:#fff;border-radius:16px;padding:14px 18px;margin:8px 0"><summary style="font-weight:600;cursor:pointer">What are gulab jamuns?</summary><p style="margin:8px 0 0;line-height:1.6">Gulab jamuns are soft, round, golden sweets soaked in rose-cardamom syrup.</p></details><details style="background:#fff;border-radius:16px;padding:14px 18px;margin:8px 0"><summary style="font-weight:600;cursor:pointer">Are they served warm?</summary><p style="margin:8px 0 0;line-height:1.6">Yes, we serve them warm.</p></details><details style="background:#fff;border-radius:16px;padding:14px 18px;margin:8px 0"><summary style="font-weight:600;cursor:pointer">Can I mix flavours in a cup?</summary><p style="margin:8px 0 0;line-height:1.6">Yes, pick any flavours you like.</p></details><details style="background:#fff;border-radius:16px;padding:14px 18px;margin:8px 0"><summary style="font-weight:600;cursor:pointer">Can I take them away?</summary><p style="margin:8px 0 0;line-height:1.6">Yes, they’re made to take away.</p></details><p style="text-align:center;margin-top:24px"><a id="vote" href="https://ig.me/m/jamun.uk" target="_blank" rel="noopener" style="display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:14px 24px;font-weight:700;text-decoration:none">Vote for the next flavour</a><br><small>Send us your pick on Instagram.</small></p></section>
 <section class="find" id="findus">
 <h2>Find Us</h2>
 <p>Coming soon to Manchester.<br>Follow us on Instagram to be the first to know <br class="d">when we split open our first gulab jamun.</p>
@@ -908,31 +906,6 @@ window.addEventListener('pointerup',end);window.addEventListener('pointercancel'
 @media(prefers-reduced-motion:reduce){.up{opacity:1;transform:none}#vote{transition:none}}
 @media print{.up{opacity:1;transform:none}}
 </style>
-<script>
-(function(){
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-if('IntersectionObserver' in window){
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('#singles,#cups,section[aria-labelledby="story-h"],#faq-h,#faq-h~p,#findus,footer').forEach(function(n){n.classList.add('up');io.observe(n)});
-}
-document.querySelectorAll('details').forEach(function(d){
-var q=d.querySelector('summary'),an;
-q.addEventListener('click',function(e){
-if(!d.animate)return;
-e.preventDefault();
-var from=d.offsetHeight,closing=d.open&&d.dataset.c!=='1';
-if(an)an.cancel();
-d.dataset.c=closing?'1':'';
-d.style.overflow='hidden';
-if(!closing)d.open=true;
-var cs=getComputedStyle(d),shut=q.offsetHeight+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
-var to=closing?shut:d.offsetHeight;
-an=d.animate({height:[from+'px',to+'px']},{duration:280,easing:'ease'});
-an.onfinish=function(){if(closing)d.open=false;d.dataset.c='';d.style.overflow=''};
-});
-});
-})();
-</script>
 <style>
 #faq-h~details{transition:background-color .28s ease,color .28s ease}
 #faq-h~details[open]:not([data-c="1"]){background:#2d170d!important;color:#fff}
@@ -947,28 +920,6 @@ an.onfinish=function(){if(closing)d.open=false;d.dataset.c='';d.style.overflow='
 #faq-h~details[open]:not([data-c="1"])>p{opacity:1;transform:none;transition:opacity .3s ease .12s,transform .3s ease .12s}
 @media(prefers-reduced-motion:reduce){#faq-h~details>summary::after,#faq-h~details>p{transition:none!important;transform:none}#faq-h~details[open]>summary::after{transform:rotate(45deg)}}
 </style>
-<script>
-(function(){
-var all=[].slice.call(document.querySelectorAll('#faq-h~details'));
-all.forEach(function(d){d.addEventListener('toggle',function(){
-if(!d.open||d.dataset.c==='1')return;
-all.forEach(function(o){if(o!==d&&o.open&&o.dataset.c!=='1')o.querySelector('summary').click()});
-})});
-})();
-</script>
-<script>
-(function(){
-var all=[].slice.call(document.querySelectorAll('#faq-h~details'));
-if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)||!all[0].animate)return;
-all.forEach(function(d){d.style.opacity='0'});
-var io=new IntersectionObserver(function(es){
-if(!es[0].isIntersecting&&es[0].boundingClientRect.top>0)return;
-io.disconnect();
-all.forEach(function(d,i){d.style.opacity='';d.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:600,delay:i*140,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})});
-},{rootMargin:'0px 0px -6% 0px'});
-io.observe(all[0]);
-})();
-</script>
 <style>img[data-j="0"]{transform-origin:0 0;transform:translate(-22.176%,-33.593%) scale(1.4405)}.stw .step:nth-child(1){background:#f5f0ea!important}img[data-j="1"]{transform-origin:0 0;transform:translate(-21.537%,-32.724%) scale(1.4273)}.stw .step:nth-child(2){background:#f9efe8!important}img[data-j="2"]{transform-origin:0 0;transform:translate(-21.230%,-30.793%) scale(1.4212)}.stw .step:nth-child(3){background:#f6ede5!important}img[data-j="3"]{transform-origin:0 0;transform:translate(-17.156%,-18.692%) scale(1.3463)}#fxs .fx:nth-child(1) .fg{background:#f6f0ee!important}img[data-j="4"]{transform-origin:0 0;transform:translate(-21.230%,-30.793%) scale(1.4212)}#fxs .fx:nth-child(2) .fg{background:#f6ede5!important}img[data-j="5"]{transform-origin:0 0;transform:translate(-21.630%,-31.230%) scale(1.4281)}#fxs .fx:nth-child(3) .fg{background:#f9f0e9!important}img[data-j="6"]{transform-origin:0 0;transform:translate(-21.212%,-31.098%) scale(1.4250)}#fxs .fx:nth-child(4) .fg{background:#f5ece2!important}img[data-j="7"]{transform-origin:0 0;transform:translate(-20.943%,-30.677%) scale(1.4174)}#fxs .fx:nth-child(5) .fg{background:#f9ede2!important}img[data-j="8"]{transform-origin:0 0;transform:translate(-21.060%,-30.272%) scale(1.4189)}#fxs .fx:nth-child(6) .fg{background:#f7ece4!important}img[data-j]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent),linear-gradient(transparent,#000 28%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent),linear-gradient(transparent,#000 28%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}#fxs .fg,.stw .step{overflow:hidden}</style>
 </body>
 </html>
