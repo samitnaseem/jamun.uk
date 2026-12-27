@@ -308,7 +308,8 @@ h2{font-size:1.8rem;font-weight:800;line-height:1.2;margin-bottom:4px}
 .cups{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .cup{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
 .cup p{color:var(--mute);font-size:.88rem}
-.cup b{display:block;color:var(--red);font-size:1.6rem;font-weight:800;margin-top:8px}
+.cup h3{color:var(--red)}
+.cup b{display:block;color:var(--ink);font-size:1.6rem;font-weight:800;margin-top:8px}
 .sauce{margin-top:10px;background:var(--green);color:#fff;border-radius:18px;padding:16px 20px;font-size:.95rem}
 .sauce p{display:flex;justify-content:space-between;gap:12px}
 .sauce strong{display:block;margin-bottom:4px}
@@ -733,7 +734,6 @@ d.scrollTop=mid*66;focus(mid);requestAnimationFrame(function(){d.scrollTop=mid*6
 <section class="find" id="findus">
 <h2>Find Us</h2>
 <p>Coming soon to Manchester.<br>Follow us on Instagram to be the first to know <br class="d">when we split open our first gulab jamun.</p>
-<a class="btn r" href="https://www.instagram.com/jamun.uk" target="_blank" rel="noopener">Follow on Instagram</a>
 <form id="notify" novalidate>
 <label for="ne">Get an email when we open</label>
 <div class="nf"><input id="ne" name="email" type="email" autocomplete="email" placeholder="Your email" required><button type="submit">Notify me</button></div>
@@ -889,7 +889,7 @@ window.addEventListener('pointerup',end);window.addEventListener('pointercancel'
 .fx b{grid-column:2/4;align-self:end;font-weight:800;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;color:var(--red);line-height:1.25}
 .fx b br{display:none}
 .fx span{grid-column:2;align-self:start;margin-top:4px;font-size:.86rem;line-height:1.4;color:var(--mute)}
-.fx .fp{grid-column:3;align-self:end;font-size:1.1rem;font-weight:800;white-space:nowrap}
+.fx .fp{color:var(--ink);grid-column:3;align-self:end;font-size:1.1rem;font-weight:800;white-space:nowrap}
 @media(max-width:599px){.fx{grid-template-columns:88px minmax(0,1fr)}.fx .fg{height:88px;grid-row:1/4}.fx .fg>img,.fx .fg .nw{width:88px;height:88px}.fx b{grid-column:2}.fx span{grid-column:2}.fx .fp{grid-column:2;margin-top:4px}}
 @media(min-width:600px){
 .fxs{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
