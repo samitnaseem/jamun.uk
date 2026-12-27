@@ -647,6 +647,25 @@ br.k4{display:none}
 #build .dial{top:62px;bottom:122px;right:0;padding-right:8px;mask-image:linear-gradient(transparent,#000 6% 94%,transparent)}
 #build .gl{left:16px;right:auto}
 #build .dial.nt *,#build .dial.nt *::before{transition:none!important}
+#build #cd{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:24px;box-sizing:border-box;background:#fff;color:var(--ink);text-align:center;overflow:hidden;touch-action:none;overscroll-behavior:none;cursor:none;user-select:none;-webkit-user-select:none}
+#build #cd[open]{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:min(14px,1.8vh)}
+#build #cd h2{font-size:min(28.85px,5.5vh)}#build #cs{font-size:min(1.5rem,4.5vh);font-weight:600}#build #cl{list-style:none;padding:0;font-size:min(1.7rem,5vh);font-weight:800;line-height:1.5}
+#build #cp{font-size:min(3rem,8vh);font-weight:800;color:var(--red)}#build #cx{min-width:180px;height:min(52px,11vh);background:var(--red);color:#fff;flex:none;font:800 .85rem Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+#build .nm{letter-spacing:.05em}#build .nm small{letter-spacing:normal}
+/* flat selection ring in place of the discs */
+#build .dial>div::before{content:none!important}
+#build .dial .on button{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--red),0 4px 10px 6px #0000001a}
+/* tidy: centred count, sentence-case helper, shorter box */
+#build .ph{height:450px}
+#build .gl{top:66px;left:12px;right:auto;width:168px;text-align:center;font-variant-numeric:tabular-nums}
+#build .nm small{text-transform:none;font-size:.75rem}
+@media(min-width:361px) and (min-height:701px){#build .stage{scale:.9}}
+@media(max-width:360px){#build .gl{width:134px}}
+/* count hidden on screen, still read by screen readers */
+#build .gl{width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:360px){#build .gl{width:1px}}
+@media(max-height:700px) and (min-width:361px){#build .gl{width:1px}}
+#build #cd:focus{outline:none}
 </style>
 <h2>Create your cup</h2>
 <p class="sub">Pick a size, then your flavours.</p>
@@ -661,6 +680,7 @@ br.k4{display:none}
 <button type="button" class="a" id="bc" aria-label="Start again"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5"/></svg></button>
 <div class="a bar"><button type="button" class="pl" id="ba"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" class="pl" id="mn" aria-label="Remove one"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" id="bo"><span></span><span></span></button></div>
 </div>
+<dialog id="cd" aria-labelledby="ch" tabindex="-1"><h2 id="ch">My JAMUN cup</h2><p id="cs"></p><ul id="cl"></ul><p id="cp"></p><button type="button" id="cx">Close</button></dialog>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
 var $=function(i){return document.getElementById(i)},spin=false,out=null,I=[],z=0,c=[],q=-1,on=0,last=0,done=false,tm,d=$('bd'),
@@ -698,7 +718,7 @@ $('gl').textContent=used+' of '+size();$('bc').hidden=!c.length&&!spin;
 title(o.n+' Jamun',(o.g=='Sauce'?'+£'+o.p.toFixed(2):(count(on)?'In your cup: '+count(on):(c.length==size()?'Cup is full':'Tap + to drop it in'))));
 $('ba').disabled=c.length==size();$('ba').style.opacity=c.length==size()?.4:1;$('ba').setAttribute('aria-label','Add '+o.n);if(has&&out){out.cancel();out=null}if(c.length)$('bc').getAnimations&&$('bc').getAnimations().forEach(function(x){x.cancel()});$('mn').hidden=!has&&!out;
 var full=c.length==size(),total=S[z].p,sp=$('bo').children;
-sp[0].textContent=full?'Share my cup':'Pick '+(size()-c.length)+' more';price(total);$('bo').disabled=!full;}
+sp[0].textContent=full?'Show my cup':'Pick '+(size()-c.length)+' more';price(total);$('bo').disabled=!full;}
 function focus(i){pos=i;on=i%N;draw();arc()}
 var aim=-1,at2;function free(){aim=-1;clearTimeout(at2)}
 function go(i){aim=i;clearTimeout(at2);at2=setTimeout(free,900);d.scrollTo({top:i*66,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
@@ -732,10 +752,10 @@ if(had){m.hidden=false;out=m.animate([{width:w+'px',minWidth:0,overflow:'hidden'
 a.onfinish=a.oncancel=function(){spin=false;if(out){out.cancel();out=null}draw();a.cancel();f.cancel()}};
 $('br').onclick=function(){c=[];while(c.length<size())c.push(Math.random()*I.length|0);done=false;last=-1;draw();[].forEach.call($('bp').children,function(b,k){b.style.animation='';b.style.animationDelay=k*100+'ms';b.style.animationFillMode='backwards'})};
 
-$('bo').onclick=function(){var u=location.href.split(/[?#]/)[0]+'?cup='+z+'-'+c.join('')+'#build';
-var copy=function(){var fail=function(){prompt('Copy your cup link',u)};if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){tip('Link copied')},fail);else fail()};
-if(navigator.share)navigator.share({title:'My JAMUN cup',url:u}).catch(function(e){if(e.name!='AbortError')copy()});else copy()};
-var shared=/[?&]cup=([0-2])-([0-5]{1,5})(?=&|$)/.exec(location.search);if(shared){z=+shared[1];c=shared[2].slice(0,size()).split('').map(Number)}
+$('bo').onclick=function(){$('cs').textContent=S[z].n;$('cl').textContent='';I.forEach(function(o,i){if(count(i)){var li=document.createElement('li');li.textContent=count(i)+' × '+o.n;$('cl').appendChild(li)}});$('cp').textContent='£'+S[z].p.toFixed(2);document.documentElement.style.overflow='hidden';$('cd').showModal();$('cd').focus()};
+$('cd').addEventListener('close',function(){document.documentElement.style.overflow=''});
+['touchmove','wheel'].forEach(function(t){$('cd').addEventListener(t,function(e){e.preventDefault()},{passive:false})});
+$('cx').onclick=function(){$('cd').close()};
 d.scrollTop=mid*66;focus(mid);requestAnimationFrame(function(){d.scrollTop=mid*66;focus(mid)});addEventListener('resize',function(){d.style.paddingBlock=(d.clientHeight-66)/2+'px';arc()})});
 </script>
 </section>
