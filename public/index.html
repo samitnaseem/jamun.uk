@@ -733,16 +733,15 @@ d.scrollTop=mid*66;focus(mid);requestAnimationFrame(function(){d.scrollTop=mid*6
 
 <section class="find" id="findus">
 <h2>Find Us</h2>
-<p>Coming soon to Manchester.<br>Follow us on Instagram to be the first to know <br class="d">when we split open our first gulab jamun.</p>
+<p>Coming soon to Manchester.<br>Be the first to know when we <br>split open our first gulab jamun.</p>
 <form id="notify" novalidate>
-<label for="ne">Get an email when we open</label>
-<div class="nf"><input id="ne" name="email" type="email" autocomplete="email" placeholder="Your email" required><button type="submit">Notify me</button></div>
-<input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="nf"><input id="ne" aria-label="Your email" name="email" type="email" autocomplete="email" placeholder="Your email" required><button type="submit">Notify me</button></div>
+<input type="hidden" name="_subject" value="New JAMUN signup">
+<input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="ns" id="ns" role="status" aria-live="polite"></p>
+<button type="button" class="sl" id="share" hidden>Share with a friend</button>
 <small>We’ll only use it to tell you about our opening. <a href="/privacy">Privacy Notice</a></small>
 </form>
-<a class="btn g" href="/JAMUNMenu.pdf" download="JAMUN Menu.pdf">Download Menu</a>
-<button class="btn g" id="share">Share with a Friend</button>
 </section>
 </main></div>
 
@@ -799,12 +798,6 @@ document.addEventListener('keydown',function(e){
 // share, with feedback when it falls back to copying
 var toast=$('toast'),tt;
 function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2200)}
-$('share').onclick=function(){
- var d={title:'JAMUN',text:'Gulab jamuns, coming soon to Manchester',url:location.href};
- if(navigator.share){navigator.share(d).catch(function(){})}
- else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(d.url).then(function(){say('Link copied')},function(){say('Couldn\u2019t copy the link')})}
- else{say('Couldn\u2019t copy the link')}
-};
 })();
 (function(){var g=document.getElementById("sayg"),t=document.getElementById("sayt");if(!g||!t)return;function fit(){try{g.setAttribute("width",Math.ceil(t.getComputedTextLength())+22)}catch(e){}}fit();window.addEventListener("load",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})();
 </script>
@@ -913,15 +906,19 @@ window.addEventListener('pointerup',end);window.addEventListener('pointercancel'
 @media(min-width:900px) and (max-width:1023px){.fx{padding-left:14px;padding-right:14px}.fx span{font-size:.88rem}}
 /* signup */
 #notify{grid-column:1/-1;width:100%;max-width:440px;margin:4px auto 8px;text-align:center}
-#notify label{display:block;font-weight:700;margin-bottom:8px}
 .nf{display:flex;gap:8px;flex-wrap:wrap}
 .nf input{flex:1 1 180px;min-width:0;border:2px solid var(--green);border-radius:99px;padding:12px 18px;font:500 1rem Poppins,sans-serif;background:#fff;color:var(--ink)}
 .nf button{flex:1 0 auto;border:0;border-radius:99px;padding:14px 22px;background:var(--red);color:#fff;font:800 .85rem Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .nf button:disabled{opacity:.6}
 #notify .hp{position:absolute;left:-9999px}
-#notify .ns{margin:8px 0 0;font-size:.9rem;font-weight:600}
+#notify .ns{margin:8px 0 0;min-height:0;line-height:29px;font-size:.9rem;font-weight:600}
 #notify small{display:block;margin-top:6px;color:var(--mute);font-size:.78rem}
 #notify small a{text-decoration:underline}
+#notify .ns:not(:empty){height:29px}
+@media(max-width:600px){#notify .ns:not(:empty){height:auto;min-height:29px}}
+#notify .ns.off{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#notify .sl{display:block;height:29px;margin:8px auto 0;padding:0 4px;line-height:29px;border:0;background:none;color:inherit;font:inherit;font-size:.9rem;text-decoration:underline;cursor:pointer}
+#notify .sl[hidden]{display:none}
 /* tablet and desktop: cups across the full width */
 @media(min-width:600px){#cups{grid-column:1/-1}#cups .cups{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none}}
 /* desktop */
@@ -965,17 +962,28 @@ main.wrap{display:block}
 </style>
 <script>
 (function(){
-// Paste your form service's address between the quotes, e.g. 'https://formspree.io/f/abcd1234'
-var SIGNUP_URL='';
-var f=document.getElementById('notify'),i=document.getElementById('ne'),o=document.getElementById('ns'),b=f.querySelector('button');
+// FormSubmit sends each signup to this inbox
+var SIGNUP_URL='https://formsubmit.co/ajax/hello@jamun.uk';
+var f=document.getElementById('notify'),i=document.getElementById('ne'),o=document.getElementById('ns'),b=f.querySelector('button'),$s=document.getElementById('share');
+$s.onclick=function(){
+ var d={title:'JAMUN',text:'Gulab jamuns, coming soon to Manchester',url:location.href};
+ if(navigator.share){navigator.share(d).catch(function(){});return}
+ var no=function(){$s.textContent='Couldn\u2019t copy the link'};
+ if(!navigator.clipboard)return no();
+ navigator.clipboard.writeText(d.url).then(function(){$s.textContent='Link copied'},no);
+};
+i.addEventListener('input',function(){b.textContent='Notify me'});
 f.addEventListener('submit',function(e){
  e.preventDefault();
- if(!i.value.trim()||!i.checkValidity()){o.textContent='Please enter a valid email address.';i.focus();return}
+ o.classList.remove('off');
+ $s.hidden=true;$s.textContent='Share with a friend';
+ if(!i.value.trim()||!i.checkValidity()||!/@[^@\s]+\.[^@\s]+$/.test(i.value.trim())){o.textContent='Please enter a valid email address.';i.focus();return}
  if(!SIGNUP_URL){o.textContent='Opening your email app. Press send to join the list.';
   location.href='mailto:hello@jamun.uk?subject='+encodeURIComponent('Notify Me When JAMUN Opens')+'&body='+encodeURIComponent('Please let me know when you open: '+i.value.trim());return}
  b.disabled=true;o.textContent='Sending\u2026';
  fetch(SIGNUP_URL,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)})
-  .then(function(r){if(!r.ok)throw 0;f.reset();o.textContent='You\u2019re on the list. We\u2019ll email you.'})
+  .then(function(r){if(!r.ok)throw 0;return r.json()})
+  .then(function(j){if(String(j.success)!=='true')throw 0;f.reset();b.textContent=o.textContent='You\u2019re on the list';o.classList.add('off');$s.hidden=false})
   .catch(function(){o.textContent='That didn\u2019t send. Please try again, or email hello@jamun.uk.'})
   .then(function(){b.disabled=false});
 });
