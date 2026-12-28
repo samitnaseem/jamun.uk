@@ -736,8 +736,9 @@ d.scrollTop=mid*66;focus(mid);requestAnimationFrame(function(){d.scrollTop=mid*6
 <p>Coming soon to Manchester.<br>Be the first to know when we <br>split open our first gulab jamun.</p>
 <form id="notify" novalidate>
 <div class="nf"><input id="ne" aria-label="Your email" name="email" type="email" autocomplete="email" placeholder="Your email" required><button type="submit">Notify me</button></div>
-<input type="hidden" name="_subject" value="New JAMUN signup">
-<input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="subject" value="New JAMUN signup">
+<input type="hidden" name="access_key" value="808c64c9-e37a-47eb-9d5a-d2952b292da0">
+<input class="hp" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
 <p class="ns" id="ns" role="status" aria-live="polite"></p>
 <button type="button" class="sl" id="share" hidden>Share with a friend</button>
 <small>We’ll only use it to tell you about our opening. <a href="/privacy">Privacy Notice</a></small>
@@ -962,8 +963,8 @@ main.wrap{display:block}
 </style>
 <script>
 (function(){
-// FormSubmit sends each signup to this inbox
-var SIGNUP_URL='https://formsubmit.co/ajax/3c9089ba10b960fade43fc7fd9213c81';
+// Web3Forms sends each signup to this inbox
+var SIGNUP_URL='https://api.web3forms.com/submit';
 var f=document.getElementById('notify'),i=document.getElementById('ne'),o=document.getElementById('ns'),b=f.querySelector('button'),$s=document.getElementById('share');
 $s.onclick=function(){
  var d={title:'JAMUN',text:'Gulab jamuns, coming soon to Manchester',url:location.href};
@@ -984,7 +985,7 @@ f.addEventListener('submit',function(e){
  fetch(SIGNUP_URL,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)})
   .then(function(r){if(!r.ok)throw 0;return r.json()})
   .then(function(j){if(String(j.success)!=='true')throw 0;f.reset();b.textContent=o.textContent='You\u2019re on the list';o.classList.add('off');$s.hidden=false})
-  .catch(function(){o.textContent='That didn\u2019t send. Please try again, or email hello@jamun.uk.'})
+  .catch(function(){o.textContent='Didn\u2019t send. Email hello@jamun.uk.'})
   .then(function(){b.disabled=false});
 });
 })();
