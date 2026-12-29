@@ -910,6 +910,11 @@ window.addEventListener('pointerup',end);window.addEventListener('pointercancel'
 .nf{display:flex;gap:8px;flex-wrap:wrap}
 .nf input{flex:1 1 180px;min-width:0;border:2px solid var(--green);border-radius:99px;padding:12px 18px;font:500 1rem Poppins,sans-serif;background:#fff;color:var(--ink)}
 .nf button{flex:1 0 auto;border:0;border-radius:99px;padding:14px 22px;background:var(--red);color:#fff;font:800 .85rem Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.nf button{transition:transform .2s,translate .25s ease}
+.nf button:active{transform:scale(.96)}
+@media(hover:hover){.nf button:hover{translate:0 -3px}}
+@media(prefers-reduced-motion:reduce){.nf button{transition:none}}
+
 .nf button:disabled{opacity:.6}
 #notify .hp{position:absolute;left:-9999px}
 #notify .ns{white-space:pre-line;margin:8px 0 0;min-height:0;line-height:29px;font-size:.9rem;font-weight:600}
