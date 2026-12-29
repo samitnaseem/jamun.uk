@@ -967,7 +967,7 @@ main.wrap{display:block}
 var SIGNUP_URL='https://api.web3forms.com/submit';
 var f=document.getElementById('notify'),i=document.getElementById('ne'),o=document.getElementById('ns'),b=f.querySelector('button'),$s=document.getElementById('share');
 $s.onclick=function(){
- var d={title:'JAMUN',text:'Gulab jamuns, coming soon to Manchester',url:location.href};
+ var d={title:'JAMUN: Gulab Jamuns',text:'Gulab jamuns, coming soon to Manchester',url:location.href};
  if(navigator.share){navigator.share(d).catch(function(){});return}
  var no=function(){$s.textContent='Couldn\u2019t copy the link'};
  if(!navigator.clipboard)return no();
