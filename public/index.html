@@ -912,7 +912,7 @@ window.addEventListener('pointerup',end);window.addEventListener('pointercancel'
 .nf button{flex:1 0 auto;border:0;border-radius:99px;padding:14px 22px;background:var(--red);color:#fff;font:800 .85rem Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .nf button:disabled{opacity:.6}
 #notify .hp{position:absolute;left:-9999px}
-#notify .ns{margin:8px 0 0;min-height:0;line-height:29px;font-size:.9rem;font-weight:600}
+#notify .ns{white-space:pre-line;margin:8px 0 0;min-height:0;line-height:29px;font-size:.9rem;font-weight:600}
 #notify small{display:block;margin-top:6px;color:var(--mute);font-size:.78rem}
 #notify small a{text-decoration:underline}
 #notify .ns:not(:empty){height:29px}
@@ -985,7 +985,7 @@ f.addEventListener('submit',function(e){
  fetch(SIGNUP_URL,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)})
   .then(function(r){if(!r.ok)throw 0;return r.json()})
   .then(function(j){if(String(j.success)!=='true')throw 0;f.reset();b.textContent=o.textContent='You\u2019re on the list';o.classList.add('off');$s.hidden=false})
-  .catch(function(){o.textContent='Didn\u2019t send. Email hello@jamun.uk.'})
+  .catch(function(){o.textContent='Oops! That didn\u2019t send.\nTry again, or email ';var l=document.createElement('a');l.href='mailto:hello@jamun.uk';l.textContent='hello@jamun.uk';l.style.textDecoration='underline';o.append(l,'.')})
   .then(function(){b.disabled=false});
 });
 })();
