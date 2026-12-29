@@ -967,9 +967,9 @@ main.wrap{display:block}
 #cups{padding-top:40px}
 }
 @media(min-width:900px) and (max-width:1023px){.fx{padding-left:14px;padding-right:14px}.fx span{font-size:.88rem}}
-/* desktop singles: one row, three showing, slide for the rest */
+/* tablet and desktop singles: one row, three showing, slide for the rest */
 .fxnav{display:none}
-@media(min-width:900px) and (orientation:landscape){
+@media(min-width:600px){
 .fxs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
 .fxs::-webkit-scrollbar{display:none}
 .fxs.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
@@ -977,6 +977,18 @@ main.wrap{display:block}
 .fx{flex:0 0 calc((100% - 44px)/3);box-sizing:border-box;scroll-snap-align:start}
 .fxnav{display:block;margin-top:14px;text-align:center}
 .fxnav button{background:none;border:0;padding:10px 16px;margin:0 auto;width:auto;font-family:Poppins,sans-serif;cursor:pointer}
+}
+/* tablet: desktop card styling, sized to fit three across */
+@media(min-width:600px) and (max-width:899px){
+.fxs{gap:22px}
+.fx{container-type:inline-size;padding:18px 14px 22px;border-radius:26px}
+.fx .fg{height:200px}
+.fx .fg>img,.fx .fg .nw{width:min(184px,100%);height:auto;aspect-ratio:1}
+.fx b{font-size:1.05rem}
+.fx span{font-size:clamp(.71rem,6.1cqi,1rem)}
+.fx .fp{font-size:1.5rem}
+.fxnav .sw{margin-top:14px}
+.fxnav .ar{display:inline}
 }
 </style>
 <script>
