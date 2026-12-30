@@ -628,13 +628,13 @@ br.k4{display:none}
 @media(prefers-reduced-motion:no-preference){
 #build .sp,#build .pl{transition:transform .2s,translate .25s ease}
 #build .sizes button{transition:scale .2s,translate .25s ease}
-#build .sizes::before{transition:translate .22s cubic-bezier(.3,1.2,.5,1),scale .2s,transform .25s ease}
+#build .sizes::before{transition:translate .22s cubic-bezier(.3,1.2,.5,1),scale .2s}
 }
 @media(hover:hover){
-#build .sp:hover,#build .pl:not(:disabled):hover,#build .sizes button:hover{translate:0 -3px}
-#build .sizes:has(button[aria-pressed=true]:hover)::before{transform:translateY(-3px)}
+#build .sp:hover,#build .pl:not(:disabled):hover,#build .sizes button:not([aria-pressed=true]):hover{translate:0 -3px}
 }
-#build .sizes button:active,#build .sizes:has(button[aria-pressed=true]:active)::before{scale:.96}
+#build .sizes button:not([aria-pressed=true]):active{scale:.96}
+#build .sizes button[aria-pressed=true]{cursor:default}
 </style>
 <h2 class="sr" style="--d:.7s;--s:0s">Create your cup</h2>
 <p class="sub sr" style="--d:.78s;--s:.08s">Pick a size, then your flavours.</p>
@@ -699,7 +699,7 @@ if('k' in o)b.style.backgroundImage=pic(o.k);else b.style.backgroundImage='radia
 if(o.col)b.style.backgroundSize='100%';
 var still=false;b.onpointerdown=function(){still=i==pos&&(aim==i||Math.abs(d.scrollTop-i*66)<20)};
 b.onclick=function(e){if(!(e.detail?still:i==pos)){focus(i);go(i);return}go(i);add(i%N)};w.appendChild(b);d.appendChild(w)});
-S.forEach(function(o,k){var b=document.createElement('button');b.type='button';b.textContent=o.n[0];b.setAttribute('aria-label',o.n+', '+o.s+' pieces, £'+o.p);b.onclick=function(){pick(k);var s=$('bs');[b,s].forEach(function(e){e.classList.add('tp');setTimeout(function(){e.classList.remove('tp')},200)})};$('bs').appendChild(b)});
+S.forEach(function(o,k){var b=document.createElement('button');b.type='button';b.textContent=o.n[0];b.setAttribute('aria-label',o.n+', '+o.s+' pieces, £'+o.p);b.onclick=function(){if(k==z)return;pick(k);var s=$('bs');[b,s].forEach(function(e){e.classList.add('tp');setTimeout(function(){e.classList.remove('tp')},200)})};$('bs').appendChild(b)});
 var sz=$('bs'),sx=null,drag=false,at=0;
 var z0=0,c0=[];
 function show(k){z=k;c=c0.slice(0,S[k].s);last=-1;draw()}
