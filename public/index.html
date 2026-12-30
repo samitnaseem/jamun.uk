@@ -1084,10 +1084,10 @@ if(axis=='x'){e.preventDefault();r.style.scrollSnapType='none';r.scrollLeft+=e.d
 <script>(function(){var l=document.getElementById('top');function up(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function can(){l.style.cursor=window.scrollY>1?'pointer':''}addEventListener('scroll',can,{passive:true});addEventListener('load',can);can();l.addEventListener('click',up);l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();up()}})})()</script>
 <style>
-/* 50px between sections */
-#build{margin-top:13px}#flavours{margin-top:24px}#cups{margin-top:-18px}#findus{margin-top:18px}body footer{margin-top:-10px}
-@media(min-width:600px){#build{margin-top:6px}#flavours{margin-top:38px}#cups{margin-top:-18px}}
-@media(min-width:900px){#build{margin-top:6px}#flavours{margin-top:12px}#cups{margin-top:-22px}}
+/* between sections: 50px, 75px from 900px wide */
+#build{margin-top:13px}#flavours{margin-top:-18px}#cups{margin-top:-18px}#findus{margin-top:18px}body footer{margin-top:-10px}
+@media(min-width:600px){#build{margin-top:6px}}
+@media(min-width:900px){#build{margin-top:31px}#flavours{margin-top:-5px}#cups{margin-top:3px}#findus{margin-top:43px}body footer{margin-top:15px}}
 </style>
 </body>
 </html>
