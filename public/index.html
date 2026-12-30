@@ -1100,6 +1100,7 @@ function can(){l.style.cursor=window.scrollY>1?'pointer':''}addEventListener('sc
 /* inner gaps: 8, 12, 16, 20px, measured from what you see */
 header.top{--lh:calc(5em - 12px);--g:10px;height:auto;padding:calc(env(safe-area-inset-top,0px) + var(--g) - var(--lh)*21/448) 16px calc(var(--g) - var(--lh)*19/448)}
 html header.top{--lh:87.84px;--g:10px}html header.top .logo svg,html header.top .logo img{height:var(--lh)}
+@media(min-width:900px){body .gry{padding-bottom:65px}body footer{margin-top:0}}
 @media(min-width:600px){body .tick{font-size:22px;padding:14px 0}}@media(max-width:599px){body .tick{font-size:16px;padding:10.75px 0}}
 @media(max-width:599px){html header.top{--lh:64.8px;--g:8px}}
 .step img.jp{margin-bottom:1.6px}
@@ -1145,7 +1146,7 @@ body .fxnav button.sw{margin-top:0}
 header.top{--g:20px}
 body .stw .step{padding:18px 16px 25px}
 body .fx{padding-left:19px;padding-right:19px}
-@media(max-width:599px){body .fx{padding-left:21px;padding-right:21px}}
+@media(max-width:599px){body .fx{padding-left:10px;padding-right:21px}}
 body .sauce{height:auto;padding:25px 20px 25px 24px}
 body footer{padding-top:69px}
 }
@@ -1174,7 +1175,7 @@ body #build .nm{bottom:68.6px}
 </style>
 <style>
 body .fx{padding-left:19px;padding-right:19px}
-@media(max-width:599px){body .fx{padding-left:21px;padding-right:21px}}
+@media(max-width:599px){body .fx{padding-left:10px;padding-right:21px}}
 @media(min-width:600px) and (max-width:699px){body .fx .ln{white-space:normal}}
 body .cup{padding-left:18px;padding-right:18px}
 @media(max-width:560px){body .cup{padding-left:20px;padding-right:20px}}
