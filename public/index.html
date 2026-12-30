@@ -652,9 +652,9 @@ br.k4{display:none}
 #build .dial button:active,#build .pile button:active{transform:scale(.96)}
 @media(hover:hover){#build .dial button:hover:active,#build .pile button:hover:active{transform:translateY(-3px) scale(.96)}}
 </style>
-<h2>Create your cup</h2>
-<p class="sub">Pick a size, then your flavours.</p>
-<div>
+<h2 class="sr" style="--d:.7s;--s:0s">Create your cup</h2>
+<p class="sub sr" style="--d:.78s;--s:.08s">Pick a size, then your flavours.</p>
+<div class="sr" style="--d:.86s;--s:.16s">
 <div class="ph" id="bx">
 
 
@@ -1083,5 +1083,11 @@ if(axis=='x'){e.preventDefault();r.style.scrollSnapType='none';r.scrollLeft+=e.d
 <script>/* lets iPhone show press styles */document.addEventListener('touchstart',function(){},{passive:true})</script>
 <script>(function(){var l=document.getElementById('top');function up(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function can(){l.style.cursor=window.scrollY>1?'pointer':''}addEventListener('scroll',can,{passive:true});addEventListener('load',can);can();l.addEventListener('click',up);l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();up()}})})()</script>
+<style>
+/* 50px between sections */
+#build{margin-top:13px}#flavours{margin-top:24px}#cups{margin-top:-18px}#findus{margin-top:18px}body footer{margin-top:-10px}
+@media(min-width:600px){#build{margin-top:6px}#flavours{margin-top:38px}#cups{margin-top:-18px}}
+@media(min-width:900px){#build{margin-top:6px}#flavours{margin-top:12px}#cups{margin-top:-22px}}
+</style>
 </body>
 </html>
