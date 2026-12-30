@@ -724,6 +724,12 @@ sz.onpointerdown=function(e){sx=e.clientX;drag=false};
 sz.onpointermove=function(e){if(sx===null||(e.pointerType=='mouse'&&!e.buttons))return;if(!drag){if(Math.abs(e.clientX-sx)<6)return;drag=true;z0=z;c0=c.slice();sz.setPointerCapture(e.pointerId)}at=under(e.clientX);if(at!=z)show(at)};
 sz.onpointerup=function(){if(drag&&z!=z0){var cut=c0.length-S[z].s;done=false;if(cut>0)tip('Smaller cup: '+cut+' taken out');draw()}sx=null;drag=false};
 sz.onpointercancel=function(){if(drag)show(z0);sx=null;drag=false};
+// two-finger swipe on a trackpad: the red pill follows your fingers
+var wx=0,wt,wo=false;
+sz.addEventListener('wheel',function(e){if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();
+if(!wo){wo=true;wx=0;z0=z;c0=c.slice()}clearTimeout(wt);wx-=e.deltaX;
+var k=Math.max(0,Math.min(2,z0+Math.round(wx/56)));wx=Math.max((-z0-.4)*56,Math.min((2-z0+.4)*56,wx));if(k!=z)show(k);
+wt=setTimeout(function(){wo=false;var cut=c0.length-S[z].s;done=false;if(cut>0){tip('Smaller cup: '+cut+' taken out');draw()}},200)},{passive:false});
 d.addEventListener('keydown',function(e){var s=e.key=='ArrowDown'?1:e.key=='ArrowUp'?-1:0;if(!s)return;e.preventDefault();var to=pos+s;if(to<0||to>=d.children.length)return;focus(to);go(to);d.children[to].firstChild.focus({preventScroll:true})});
 function arc(){[].forEach.call(d.children,function(w,k){var o=k-d.scrollTop/66,t=(o+Math.max(-1,Math.min(1,o))*.3)*.345,far=Math.abs(t)>1.5;w.style.visibility=far?'hidden':'';w.style.zIndex=k==pos?1:10-Math.min(9,Math.round(Math.abs(o)));w.firstChild.style.translate=far?'':180*(1-Math.cos(t))+'px '+(180*Math.sin(t)-o*66)+'px'})}
 d.onscroll=function(){arc();var i=Math.max(0,Math.min(d.children.length-1,Math.round(d.scrollTop/66)));if(aim>-1){if(Math.abs(d.scrollTop-aim*66)<2)free();return}if(i!=pos)focus(i)};
@@ -1089,16 +1095,16 @@ body .step{padding:18px 20px 20px}
 body .steps,body .stw .steps{column-gap:10px}
 body .pills{column-gap:10px}
 body .pill{column-gap:10px}
-body .hero p.sw{margin-top:6px}
+body .hero p.sw{margin-top:11.4px}
 body #build .sub,body #flavours .sub,body #cups .sub{padding-bottom:18px}
 body #build .nm{bottom:74.6px}
 body #build .bar{bottom:10px;column-gap:10px}
 body #build #bc,body #build .tip{bottom:76px}
 @media(max-width:360px){body #build .nm{bottom:68.6px}body #build #bc,body #build .tip{bottom:70px}}
-body .fxs{gap:12px}
+body .fxs{gap:10px}
 body .cups{gap:10px}
 body .sauce{margin-top:10px;padding:25px 20px}
-body .cup{padding:20px}
+body .cup{padding:24.7px 20px 24px}
 body footer{padding-top:44px}
 .fl svg{margin-left:3px}
 @supports (text-box:trim-both cap alphabetic){
@@ -1106,15 +1112,16 @@ body .hero p.sw,body .cup b{text-box:trim-both cap alphabetic}
 #build .sub,#flavours .sub,#cups .sub,.step span,.fx .fp,.cup p,.sauce p:last-child span{text-box:trim-end cap alphabetic}
 .fx b,.cup h3,.sauce strong{text-box:trim-start cap alphabetic}
 }
+@media(max-width:359px){body .fx{padding-top:25px;padding-bottom:12px;align-content:start}body .fx .fg{align-self:start}body .fx .fp{margin-bottom:13px}}
 @media(min-width:360px) and (max-width:599px){
-body .fx{padding:12px;column-gap:12px;grid-template-rows:auto auto 1fr;align-content:stretch}
+body .fx{padding:25px 12px 12px;column-gap:12px;grid-template-rows:auto auto 1fr;align-content:stretch}
 body .fx .fg{grid-row:1/4;align-self:start}
 body .fx b{align-self:start}
-body .fx .fp{align-self:end;margin-top:8px}
+body .fx .fp{align-self:end;margin-top:8px;margin-bottom:13px}
 }
 @media(min-width:600px){
-body .fxs{gap:20px}
-body .fx{flex-basis:calc((100% - 40px)/3);padding-top:20px;padding-bottom:20px}
+body .fxs{gap:10px}
+body .fx{flex-basis:calc((100% - 20px)/3);padding-top:25px;padding-bottom:25px}
 body .fx .fg{margin-bottom:21px}
 body .fxnav{margin-top:12px}
 body .fxnav button.sw{margin-top:0}
