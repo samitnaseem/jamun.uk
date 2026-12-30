@@ -1089,5 +1089,7 @@ function fit(){if(old){trim('#build h2',1);trim('#flavours h2',1);trim('#cups h2
 if(old)end();var n=document.querySelector('.fxnav');if(!n)return;n.style.marginBottom='';var b=n.querySelector('button');if(!b||!b.offsetHeight)return;
 var w=document.createTreeWalker(b,4),t=w.nextNode(),r=document.createRange();if(!t)return;r.selectNodeContents(t);var u=n.getBoundingClientRect().bottom-(r.getBoundingClientRect().top+font(b).a);if(u===u)n.style.marginBottom=-u+'px'}
 fit();addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})()</script>
+<div id="sbar" aria-hidden="true"></div>
+<style>#sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#fff;z-index:90;pointer-events:none}html.mo #sbar{display:none}.hero .stw{margin-top:40px}@media(min-width:900px){.hero .stw{margin-top:65px}}</style>
 </body>
 </html>
