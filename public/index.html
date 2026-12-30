@@ -635,6 +635,12 @@ br.k4{display:none}
 }
 #build .sizes button:not([aria-pressed=true]):active{scale:.96}
 #build .sizes button[aria-pressed=true]{cursor:default}
+/* three steps in a row: no swipe arrow, caption centred under step 2 */
+@media(min-width:600px){.stw p.sw{width:100%;box-sizing:border-box;margin-left:0;margin-right:0;padding:0 0 0 .2em}.stw p.sw .ar{display:none}}
+/* More flavours / Back: same lift and press */
+@media(prefers-reduced-motion:no-preference){.fxnav button.sw{transition:transform .2s,translate .25s ease}}
+@media(hover:hover){.fxnav button.sw:hover{translate:0 -3px}}
+.fxnav button.sw:active{transform:scale(.96)}
 /* jamuns: same lift and press */
 @media(prefers-reduced-motion:no-preference){
 #build .dial button{transition:width .2s,height .2s,transform .25s ease}
@@ -971,8 +977,9 @@ main.wrap{display:block}
 .hero h1{font-size:clamp(3.4rem,6vw,5rem)}
 .hero .lead{font-size:1.3rem;margin-top:20px}
 .pills{gap:12px}
-.pill{height:56px;max-width:190px;font-size:1rem}
-.pill small{font-size:.72rem}
+.pill{height:56px;max-width:190.4px;font-size:1rem}
+.pill small{font-size:.868rem}
+.pill{font-size:1.12rem;gap:11.2px}.pill svg{width:36.4px;height:36.4px}
 .stw{margin:36px 0 0}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:visible;padding:0;margin:0;cursor:auto}
 .steps .step{width:auto;transform:none!important;opacity:1!important}
