@@ -635,6 +635,14 @@ br.k4{display:none}
 }
 #build .sizes button:not([aria-pressed=true]):active{scale:.96}
 #build .sizes button[aria-pressed=true]{cursor:default}
+/* jamuns: same lift and press */
+@media(prefers-reduced-motion:no-preference){
+#build .dial button{transition:width .2s,height .2s,transform .25s ease}
+#build .pile button{transition:transform .25s ease}
+}
+@media(hover:hover){#build .dial button:hover,#build .pile button:hover{transform:translateY(-3px)}}
+#build .dial button:active,#build .pile button:active{transform:scale(.96)}
+@media(hover:hover){#build .dial button:hover:active,#build .pile button:hover:active{transform:translateY(-3px) scale(.96)}}
 </style>
 <h2 class="sr" style="--d:.7s;--s:0s">Create your cup</h2>
 <p class="sub sr" style="--d:.78s;--s:.08s">Pick a size, then your flavours.</p>
