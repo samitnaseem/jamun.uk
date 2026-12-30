@@ -1055,9 +1055,12 @@ f.addEventListener('submit',function(e){
 var r=document.getElementById('fxs'),n=document.createElement('div');n.className='fxnav';
 n.innerHTML='<button type="button" class="sw">More flavours<span class="ar"> \u2192</span></button>';
 r.parentNode.insertBefore(n,r.nextSibling);
-var q=n.firstChild,x=null,start=0,end_=false;
+var q=n.firstChild,x=null,start=0,end_=false,fade=null;
 function page(d){r.scrollBy({left:d*(r.clientWidth+parseFloat(getComputedStyle(r).columnGap)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-function state(){var e=r.scrollLeft>r.scrollWidth-r.clientWidth-2;if(e===end_)return;end_=e;q.innerHTML=e?'<span class="ar">\u2190 </span>Back':'More flavours<span class="ar"> \u2192</span>'}
+function state(){var e=r.scrollLeft>r.scrollWidth-r.clientWidth-2;if(e===end_)return;end_=e;var t=e?'<span class="ar">\u2190 </span>Back':'More flavours<span class="ar"> \u2192</span>';
+if(!q.animate||matchMedia('(prefers-reduced-motion:reduce)').matches){q.innerHTML=t;return}
+if(fade)fade.cancel();fade=q.animate([{opacity:1},{opacity:0}],{duration:140,fill:'forwards'});
+fade.onfinish=function(){q.innerHTML=t;fade.cancel();fade=q.animate([{opacity:0},{opacity:1}],200)}}
 q.onclick=function(){page(end_?-1:1)};
 r.addEventListener('scroll',state,{passive:true});addEventListener('resize',state);state();
 // click and drag with a mouse; touch and trackpads already scroll on their own
