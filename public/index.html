@@ -858,7 +858,7 @@ var w=window.innerWidth,t;window.addEventListener('resize',function(){clearTimeo
 (function(){var sc=document.getElementById('steps');if(!sc)return;
 var cs=[].slice.call(sc.children),t;
 function ctr(c){return c.offsetLeft+c.offsetWidth/2}
-function upd(){var m=sc.scrollLeft+sc.clientWidth/2,w=cs[0].offsetWidth+14;
+function upd(){var m=sc.scrollLeft+sc.clientWidth/2,w=cs[0].offsetWidth+10;
 cs.forEach(function(c){var k=Math.min(Math.abs(ctr(c)-m)/w,1);c.style.transform='scale('+(1-.12*k).toFixed(3)+')';c.style.opacity=(1-.5*k).toFixed(2)});t=null}
 function home(){sc.style.scrollSnapType='none';sc.scrollLeft=ctr(cs[0])-sc.clientWidth/2;sc.style.scrollSnapType='';upd()}
 sc.addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(upd)},{passive:true});
@@ -1081,11 +1081,73 @@ function can(){l.style.cursor=window.scrollY>1?'pointer':''}addEventListener('sc
 #build{margin-top:6px}#flavours{margin-top:-18px}#cups{margin-top:-18px}#findus{margin-top:18px}body footer{margin-top:-10px}
 @media(min-width:900px){#build{margin-top:31px}#flavours{margin-top:-5px}#cups{margin-top:3px}#findus{margin-top:43px}body footer{margin-top:15px}}
 </style>
+<style>
+/* inner gaps: 8, 12, 16, 20px, measured from what you see */
+header.top{--lh:calc(5em - 12px);--g:10px;height:auto;padding:calc(env(safe-area-inset-top,0px) + var(--g) - var(--lh)*21/448) 16px calc(var(--g) - var(--lh)*19/448)}
+.step img.jp{margin-bottom:1.6px}
+body .step{padding:18px 20px 20px}
+body .steps,body .stw .steps{column-gap:10px}
+body .pills{column-gap:10px}
+body .pill{column-gap:10px}
+body .hero p.sw{margin-top:6px}
+body #build .sub,body #flavours .sub,body #cups .sub{padding-bottom:18px}
+body #build .nm{bottom:74.6px}
+body #build .bar{bottom:10px;column-gap:10px}
+body #build #bc,body #build .tip{bottom:76px}
+@media(max-width:360px){body #build .nm{bottom:68.6px}body #build #bc,body #build .tip{bottom:70px}}
+body .fxs{gap:12px}
+body .cups{gap:10px}
+body .sauce{margin-top:10px;padding:25px 20px}
+body .cup{padding:20px}
+body footer{padding-top:44px}
+.fl svg{margin-left:3px}
+@supports (text-box:trim-both cap alphabetic){
+body .hero p.sw,body .cup b{text-box:trim-both cap alphabetic}
+#build .sub,#flavours .sub,#cups .sub,.step span,.fx .fp,.cup p,.sauce p:last-child span{text-box:trim-end cap alphabetic}
+.fx b,.cup h3,.sauce strong{text-box:trim-start cap alphabetic}
+}
+@media(min-width:360px) and (max-width:599px){
+body .fx{padding:12px;column-gap:12px;grid-template-rows:auto auto 1fr;align-content:stretch}
+body .fx .fg{grid-row:1/4;align-self:start}
+body .fx b{align-self:start}
+body .fx .fp{align-self:end;margin-top:8px}
+}
+@media(min-width:600px){
+body .fxs{gap:20px}
+body .fx{flex-basis:calc((100% - 40px)/3);padding-top:20px;padding-bottom:20px}
+body .fx .fg{margin-bottom:21px}
+body .fxnav{margin-top:12px}
+body .fxnav button.sw{margin-top:0}
+@supports (text-box:trim-both cap alphabetic){body .cup b{text-box:trim-end cap alphabetic}}
+}
+@media(min-width:900px){
+header.top{--g:20px}
+body .stw .step{padding:18px 16px 16px}
+body .fx{padding-left:20px;padding-right:20px}
+body .sauce{height:auto;padding:25px 20px 25px 24px}
+body footer{padding-top:69px}
+}
+@media(min-width:900px) and (max-width:1023px){body .fx{padding-left:14px;padding-right:14px}}
+</style>
+<style>
+/* cup builder: 10px at the top and sides */
+body #build .sp{top:10px;right:10px}body #build .sizes{top:10px;left:10px}
+@media(max-width:899px){body #build .bar{left:10px;right:10px}body #build #bc{right:10px}body #build .nm{left:10px}body #build .tip{left:10px}}
+/* upright tablets enlarge the whole box, so divide to keep a true 10px */
+@media(min-width:700px) and (max-width:899px) and (min-height:900px) and (orientation:portrait){body #build .sp{top:calc(10px/1.35);right:calc(10px/1.35)}body #build .sizes{top:calc(10px/1.35);left:calc(10px/1.35)}body #build .bar{left:calc(10px/1.35);right:calc(10px/1.35)}body #build #bc{right:calc(10px/1.35)}body #build .nm{left:calc(10px/1.35)}body #build .tip{left:calc(10px/1.35)}}
+@media(min-width:600px) and (max-width:699px) and (min-height:900px) and (orientation:portrait){body #build .sp{top:calc(10px/1.3);right:calc(10px/1.3)}body #build .sizes{top:calc(10px/1.3);left:calc(10px/1.3)}body #build .bar{left:calc(10px/1.3);right:calc(10px/1.3)}body #build #bc{right:calc(10px/1.3)}body #build .nm{left:calc(10px/1.3)}body #build .tip{left:calc(10px/1.3)}}
+</style>
+<style>
+@media(min-width:700px) and (max-width:899px) and (min-height:900px) and (orientation:portrait){body #build .bar{bottom:calc(10px/1.35);column-gap:calc(10px/1.35)}}
+@media(min-width:600px) and (max-width:699px) and (min-height:900px) and (orientation:portrait){body #build .bar{bottom:calc(10px/1.3);column-gap:calc(10px/1.3)}}
+</style>
 <script>(function(){var old=!(window.CSS&&CSS.supports('text-box','trim-both cap alphabetic')),c=document.createElement('canvas').getContext('2d');
 function font(e){var s=getComputedStyle(e);c.font=s.fontStyle+' '+s.fontWeight+' '+s.fontSize+' '+s.fontFamily;var m=c.measureText('H');return{a:m.fontBoundingBoxAscent,d:m.fontBoundingBoxDescent,c:m.actualBoundingBoxAscent,l:parseFloat(s.lineHeight)||m.fontBoundingBoxAscent+m.fontBoundingBoxDescent}}
-function trim(q,top){var e=document.querySelector(q);if(!e)return;var p=top?'marginTop':'marginBottom';e.style[p]='';var f=font(e),h=(f.l-f.a-f.d)/2,t=top?h+f.a-f.c:h+f.d;if(t===t)e.style[p]=parseFloat(getComputedStyle(e)[p])-t+'px'}
+function trim(q,top,bot,pad){[].forEach.call(document.querySelectorAll(q),function(e){var a=top?'marginTop':'',b=bot?(pad?'paddingBottom':'marginBottom'):'';if(a)e.style[a]='';if(b)e.style[b]='';var f=font(e),h=(f.l-f.a-f.d)/2;[[a,h+f.a-f.c],[b,h+f.d]].forEach(function(x){if(x[0]&&x[1]===x[1])e.style[x[0]]=parseFloat(getComputedStyle(e)[x[0]])-x[1]+'px'})})}
 function end(){var f=document.querySelector('footer'),p=f&&f.querySelector('.cp');if(!p)return;f.style.paddingBottom='';var k=document.createTreeWalker(p,4),t,l;while(t=k.nextNode())if(t.textContent.trim())l=t;var r=document.createRange();r.selectNodeContents(l);var q=r.getClientRects(),g=f.getBoundingClientRect().bottom-(q[q.length-1].top+font(l.parentNode).a),v=parseFloat(getComputedStyle(f).paddingBottom)+(innerWidth<900?50:75)-g;if(v===v)f.style.paddingBottom=Math.max(0,v)+'px'}
-function fit(){if(old){trim('#build h2',1);trim('#flavours h2',1);trim('#cups h2',1);trim('.hero p.sw')}
+function fit(){if(old){trim('#build h2',1);trim('#flavours h2',1);trim('#cups h2',1);trim('.hero p.sw',1,1);
+trim('#build .sub',0,1,1);trim('#flavours .sub',0,1,1);trim('#cups .sub',0,1,1);trim('.step span',0,1);
+trim('.fx b',1);trim('.fx .fp',0,1);trim('.cup h3',1);trim('.cup p',0,1);trim('.cup b',innerWidth<600,1);trim('.sauce strong',1);trim('.sauce p:last-child span',0,1)}
 if(old)end();var n=document.querySelector('.fxnav');if(!n)return;n.style.marginBottom='';var b=n.querySelector('button');if(!b||!b.offsetHeight)return;
 var w=document.createTreeWalker(b,4),t=w.nextNode(),r=document.createRange();if(!t)return;r.selectNodeContents(t);var u=n.getBoundingClientRect().bottom-(r.getBoundingClientRect().top+font(b).a);if(u===u)n.style.marginBottom=-u+'px'}
 fit();addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)})()</script>
