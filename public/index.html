@@ -641,6 +641,8 @@ br.k4{display:none}
 @media(prefers-reduced-motion:no-preference){.fxnav button.sw{transition:transform .2s,translate .25s ease}}
 @media(hover:hover){.fxnav button.sw:hover{translate:0 -3px}}
 .fxnav button.sw:active{transform:scale(.96)}
+/* no scrolling banner on desktop (mouse or trackpad); phones and tablets keep it */
+@media(min-width:900px) and (hover:hover) and (pointer:fine){.tick{display:none}}
 /* jamuns: same lift and press */
 @media(prefers-reduced-motion:no-preference){
 #build .dial button{transition:width .2s,height .2s,transform .25s ease}
@@ -1066,13 +1068,15 @@ r.addEventListener('scroll',state,{passive:true});addEventListener('resize',stat
 // click and drag with a mouse; touch and trackpads already scroll on their own
 r.addEventListener('pointerdown',function(e){if(e.pointerType!='mouse'||e.button||r.scrollWidth<=r.clientWidth)return;x=e.clientX;start=r.scrollLeft;r.setPointerCapture(e.pointerId);r.classList.add('drag')});
 r.addEventListener('pointermove',function(e){if(x!==null)r.scrollLeft=start+x-e.clientX});
-function end(e){if(x===null)return;var d=x-e.clientX;x=null;r.scrollLeft=start+d;r.classList.remove('drag');if(Math.abs(d)>60){r.scrollTo({left:d>0?r.scrollWidth:0,behavior:'smooth'})}else{r.scrollTo({left:start,behavior:'smooth'})}}
+function end(e){if(x===null)return;var d=x-e.clientX;x=null;r.scrollLeft=start+d;r.classList.remove('drag');settle(start,d)}
+// lock onto the closest card; a short deliberate drag still moves on by one
+function settle(from,d){var step=r.children[1].offsetLeft-r.children[0].offsetLeft,i=Math.round(r.scrollLeft/step),was=Math.round(from/step);if(i===was&&Math.abs(d)>40)i+=d>0?1:-1;r.scrollTo({left:i*step,behavior:'smooth'})}
 r.addEventListener('pointerup',end);r.addEventListener('pointercancel',end);
 // a sideways swipe holds the page still until it finishes; up and down swipes scroll as normal
 var axis='',idle,moved=0;
 addEventListener('wheel',function(e){if(e.ctrlKey)return;if(x!==null){e.preventDefault();return}
 if(!axis){if(!r.contains(e.target)||r.scrollWidth<=r.clientWidth)axis='y';else axis=Math.abs(e.deltaX)>Math.abs(e.deltaY)?'x':'y';moved=0}
-clearTimeout(idle);idle=setTimeout(function(){var was=axis;axis='';if(was!='x')return;var max=r.scrollWidth-r.clientWidth,to=Math.abs(moved)>30?(moved>0?max:0):(r.scrollLeft>max/2?max:0);r.scrollTo({left:to,behavior:'smooth'});setTimeout(function(){if(!axis)r.style.scrollSnapType=''},500)},180);
+clearTimeout(idle);idle=setTimeout(function(){var was=axis;axis='';if(was!='x')return;settle(r.scrollLeft-moved,moved);setTimeout(function(){if(!axis)r.style.scrollSnapType=''},500)},180);
 if(axis=='x'){e.preventDefault();r.style.scrollSnapType='none';r.scrollLeft+=e.deltaX;moved+=e.deltaX}},{passive:false});
 })();
 </script>
